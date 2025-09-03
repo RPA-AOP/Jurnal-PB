@@ -1,4 +1,4 @@
-<Activity mc:Ignorable="sap sap2010" x:Class="TEST" VisualBasic.Settings="{x:Null}" sap:VirtualizedContainerService.HintSize="1211,1671" sap2010:WorkflowViewState.IdRef="TEST_1" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:njl="clr-namespace:Newtonsoft.Json.Linq;assembly=Newtonsoft.Json" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:si="clr-namespace:System.IO;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<Activity mc:Ignorable="sap sap2010" x:Class="TEST" VisualBasic.Settings="{x:Null}" sap:VirtualizedContainerService.HintSize="1211,1324" sap2010:WorkflowViewState.IdRef="TEST_1" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:njl="clr-namespace:Newtonsoft.Json.Linq;assembly=Newtonsoft.Json" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:si="clr-namespace:System.IO;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <TextExpression.NamespacesForImplementation>
     <sco:Collection x:TypeArguments="x:String">
       <x:String>GlobalConstantsNamespace</x:String>
@@ -141,7 +141,7 @@
       <sap2010:ViewStateData sap:VirtualizedContainerService.HintSize="1243,939" Id="TEST_1" />
     </sap2010:ViewStateManager>
   </sap2010:WorkflowViewState.ViewStateManager>
-  <Sequence DisplayName="TEST" sap:VirtualizedContainerService.HintSize="554,1606" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="TEST" sap:VirtualizedContainerService.HintSize="514,1259" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="njl:JObject" Name="DT_JSON" />
       <Variable x:TypeArguments="sd:DataTable" Name="DT_CHECK" />
@@ -152,62 +152,138 @@
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <Sequence DisplayName="Read Jurnal PB bank txt" sap:VirtualizedContainerService.HintSize="512,1242" sap2010:WorkflowViewState.IdRef="Sequence_9">
-      <Sequence.Variables>
-        <Variable x:TypeArguments="x:String" Name="Text" />
-        <Variable x:TypeArguments="x:String" Name="accountNumber" />
-        <Variable x:TypeArguments="sd:DataTable" Name="DT" />
-        <Variable x:TypeArguments="x:String" Name="fileName" />
-        <Variable x:TypeArguments="njl:JObject" Name="jsonData" />
-        <Variable x:TypeArguments="njl:JArray" Name="testJArray" />
-        <Variable x:TypeArguments="x:Int32" Name="Index" />
-      </Sequence.Variables>
+    <Sequence sap:VirtualizedContainerService.HintSize="472,803" sap2010:WorkflowViewState.IdRef="Sequence_31">
       <sap:WorkflowViewStateService.ViewState>
         <scg:Dictionary x:TypeArguments="x:String, x:Object">
           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
-      <Assign sap:VirtualizedContainerService.HintSize="450,82" sap2010:WorkflowViewState.IdRef="Assign_1">
-        <Assign.To>
-          <OutArgument x:TypeArguments="x:String">[fileName]</OutArgument>
-        </Assign.To>
-        <Assign.Value>
-          <InArgument x:TypeArguments="x:String">MT940 Mandiri 451 - 16 April 2025 - Copy</InArgument>
-        </Assign.Value>
-      </Assign>
-      <ui:ReadTextFile File="{x:Null}" Content="[Text]" DisplayName="Read Text File" FileName="[&quot;D:\CODE.ID\Muhammad Rizki Gajah\Ui-Path\AOP\General\PB\Data Test\&quot; + fileName + &quot;.txt&quot;]" sap:VirtualizedContainerService.HintSize="450,80" sap2010:WorkflowViewState.IdRef="ReadTextFile_1" />
-      <Sequence DisplayName="To Array" sap:VirtualizedContainerService.HintSize="450,705" sap2010:WorkflowViewState.IdRef="Sequence_25">
-        <Sequence.Variables>
-          <Variable x:TypeArguments="x:Int32" Name="indexFound" />
-        </Sequence.Variables>
-        <sap:WorkflowViewStateService.ViewState>
-          <scg:Dictionary x:TypeArguments="x:String, x:Object">
-            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-            <x:Boolean x:Key="IsPinned">False</x:Boolean>
-          </scg:Dictionary>
-        </sap:WorkflowViewStateService.ViewState>
-        <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="388,52" sap2010:WorkflowViewState.IdRef="CommentOut_14">
-          <ui:CommentOut.Body>
-            <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="376,321" sap2010:WorkflowViewState.IdRef="Sequence_26">
+      <ui:BuildDataTable DataTable="[DT_CHECK]" DisplayName="Build Data Table" sap:VirtualizedContainerService.HintSize="410,60" sap2010:WorkflowViewState.IdRef="BuildDataTable_1" TableInfo="&lt;NewDataSet&gt;&#xD;&#xA;  &lt;xs:schema id=&quot;NewDataSet&quot; xmlns=&quot;&quot; xmlns:xs=&quot;http://www.w3.org/2001/XMLSchema&quot; xmlns:msdata=&quot;urn:schemas-microsoft-com:xml-msdata&quot;&gt;&#xD;&#xA;    &lt;xs:element name=&quot;NewDataSet&quot; msdata:IsDataSet=&quot;true&quot; msdata:MainDataTable=&quot;TableName&quot; msdata:UseCurrentLocale=&quot;true&quot;&gt;&#xD;&#xA;      &lt;xs:complexType&gt;&#xD;&#xA;        &lt;xs:choice minOccurs=&quot;0&quot; maxOccurs=&quot;unbounded&quot;&gt;&#xD;&#xA;          &lt;xs:element name=&quot;TableName&quot;&gt;&#xD;&#xA;            &lt;xs:complexType&gt;&#xD;&#xA;              &lt;xs:sequence&gt;&#xD;&#xA;                &lt;xs:element name=&quot;Column1&quot; msdata:Caption=&quot;&quot; minOccurs=&quot;0&quot;&gt;&#xD;&#xA;                  &lt;xs:simpleType&gt;&#xD;&#xA;                    &lt;xs:restriction base=&quot;xs:string&quot;&gt;&#xD;&#xA;                      &lt;xs:maxLength value=&quot;100&quot; /&gt;&#xD;&#xA;                    &lt;/xs:restriction&gt;&#xD;&#xA;                  &lt;/xs:simpleType&gt;&#xD;&#xA;                &lt;/xs:element&gt;&#xD;&#xA;                &lt;xs:element name=&quot;Column2&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; default=&quot;True&quot; minOccurs=&quot;0&quot; /&gt;&#xD;&#xA;              &lt;/xs:sequence&gt;&#xD;&#xA;            &lt;/xs:complexType&gt;&#xD;&#xA;          &lt;/xs:element&gt;&#xD;&#xA;        &lt;/xs:choice&gt;&#xD;&#xA;      &lt;/xs:complexType&gt;&#xD;&#xA;    &lt;/xs:element&gt;&#xD;&#xA;  &lt;/xs:schema&gt;&#xD;&#xA;  &lt;TableName&gt;&#xD;&#xA;    &lt;Column1&gt;text&lt;/Column1&gt;&#xD;&#xA;    &lt;Column2&gt;True&lt;/Column2&gt;&#xD;&#xA;  &lt;/TableName&gt;&#xD;&#xA;  &lt;TableName&gt;&#xD;&#xA;    &lt;Column1&gt;tex2&lt;/Column1&gt;&#xD;&#xA;    &lt;Column2&gt;True&lt;/Column2&gt;&#xD;&#xA;  &lt;/TableName&gt;&#xD;&#xA;&lt;/NewDataSet&gt;" />
+      <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="410,141" sap2010:WorkflowViewState.IdRef="LogMessage_15" Message="[DT_CHECK.AsEnumerable().Where(Function(x) Not Convert.ToBoolean(x.Field(Of String)(&quot;Column2&quot;).ToString)).Any()]" />
+      <If Condition="[Not DT_CHECK.AsEnumerable().Where(Function(x) Not Convert.ToBoolean(x.Field(Of String)(&quot;Column2&quot;).ToString)).Any()]" sap:VirtualizedContainerService.HintSize="410,411" sap2010:WorkflowViewState.IdRef="If_2">
+        <If.Then>
+          <Sequence sap:VirtualizedContainerService.HintSize="376,229" sap2010:WorkflowViewState.IdRef="Sequence_32">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="334,141" sap2010:WorkflowViewState.IdRef="LogMessage_16" Level="Warn" Message="[&quot;CHECK&quot;]" />
+          </Sequence>
+        </If.Then>
+        <If.Else>
+          <Sequence sap2010:WorkflowViewState.IdRef="Sequence_33" />
+        </If.Else>
+      </If>
+    </Sequence>
+    <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="472,52" sap2010:WorkflowViewState.IdRef="CommentOut_18">
+      <ui:CommentOut.Body>
+        <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="492,169" sap2010:WorkflowViewState.IdRef="Sequence_30">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <Sequence DisplayName="Read Jurnal PB bank txt" sap:VirtualizedContainerService.HintSize="450,81" sap2010:WorkflowViewState.IdRef="Sequence_9">
+            <Sequence.Variables>
+              <Variable x:TypeArguments="x:String" Name="Text" />
+              <Variable x:TypeArguments="x:String" Name="accountNumber" />
+              <Variable x:TypeArguments="sd:DataTable" Name="DT" />
+              <Variable x:TypeArguments="x:String" Name="fileName" />
+              <Variable x:TypeArguments="njl:JObject" Name="jsonData" />
+              <Variable x:TypeArguments="njl:JArray" Name="testJArray" />
+              <Variable x:TypeArguments="x:Int32" Name="Index" />
+            </Sequence.Variables>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <Assign sap:VirtualizedContainerService.HintSize="548,82" sap2010:WorkflowViewState.IdRef="Assign_1">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:String">[fileName]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:String">MT940 Mandiri 451 - 16 April 2025 - Copy</InArgument>
+              </Assign.Value>
+            </Assign>
+            <ui:ReadTextFile File="{x:Null}" Content="[Text]" DisplayName="Read Text File" FileName="[&quot;D:\CODE.ID\Muhammad Rizki Gajah\Ui-Path\AOP\General\PB\Data Test Treasury\&quot; + fileName + &quot;.txt&quot;]" sap:VirtualizedContainerService.HintSize="548,80" sap2010:WorkflowViewState.IdRef="ReadTextFile_1" />
+            <Sequence DisplayName="To Array" sap:VirtualizedContainerService.HintSize="548,1850" sap2010:WorkflowViewState.IdRef="Sequence_25">
+              <Sequence.Variables>
+                <Variable x:TypeArguments="x:Int32" Name="indexFound" />
+                <Variable x:TypeArguments="s:String[]" Name="arrList" />
+              </Sequence.Variables>
               <sap:WorkflowViewStateService.ViewState>
                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                   <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
                 </scg:Dictionary>
               </sap:WorkflowViewStateService.ViewState>
-              <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="334,141" sap2010:WorkflowViewState.IdRef="LogMessage_11" Message="[Text.Replace(vbCrLf,&quot;&quot;)]" />
-              <ui:ForEach x:TypeArguments="x:String" CurrentIndex="[Index]" DisplayName="For Each currentText" sap:VirtualizedContainerService.HintSize="334,52" sap2010:WorkflowViewState.IdRef="ForEach`1_3" Values="[Text.Split(vbCrLf)]">
+              <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="486,308" sap2010:WorkflowViewState.IdRef="CommentOut_16">
+                <ui:CommentOut.Body>
+                  <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="376,229" sap2010:WorkflowViewState.IdRef="Sequence_28">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="334,141" sap2010:WorkflowViewState.IdRef="LogMessage_14" Message="[Text.Replace(vbCrLf,&quot;&quot;)]">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                    </ui:LogMessage>
+                  </Sequence>
+                </ui:CommentOut.Body>
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+              </ui:CommentOut>
+              <Assign sap:VirtualizedContainerService.HintSize="486,82" sap2010:WorkflowViewState.IdRef="Assign_2">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="s:String[]">[arrList]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="s:String[]">[Text.Split(vbLf)]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="486,141" sap2010:WorkflowViewState.IdRef="LogMessage_13" Message="[Text.Replace(vbLf,&quot;&quot;)]" />
+              <ui:ForEach x:TypeArguments="x:String" CurrentIndex="[Index]" DisplayName="For Each currentText" sap:VirtualizedContainerService.HintSize="486,727" sap2010:WorkflowViewState.IdRef="ForEach`1_3" Values="[arrList]">
                 <ui:ForEach.Body>
                   <ActivityAction x:TypeArguments="x:String">
                     <ActivityAction.Argument>
                       <DelegateInArgument x:TypeArguments="x:String" Name="currentText" />
                     </ActivityAction.Argument>
-                    <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="452,680" sap2010:WorkflowViewState.IdRef="Sequence_15">
+                    <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="452,591" sap2010:WorkflowViewState.IdRef="Sequence_15">
                       <sap:WorkflowViewStateService.ViewState>
                         <scg:Dictionary x:TypeArguments="x:String, x:Object">
                           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                         </scg:Dictionary>
                       </sap:WorkflowViewStateService.ViewState>
-                      <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="410,141" sap2010:WorkflowViewState.IdRef="LogMessage_8" Level="Info" Message="[Index.ToString + &quot; - &quot; + currentText]" />
+                      <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="410,52" sap2010:WorkflowViewState.IdRef="CommentOut_17">
+                        <ui:CommentOut.Body>
+                          <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="376,229" sap2010:WorkflowViewState.IdRef="Sequence_29">
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                            <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="334,141" sap2010:WorkflowViewState.IdRef="LogMessage_8" Level="Info" Message="[Index.ToString + &quot; - &quot; + currentText]" />
+                          </Sequence>
+                        </ui:CommentOut.Body>
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                      </ui:CommentOut>
                       <If Condition="[currentText.Contains(&quot;:86:&quot;) And currentText.Contains(&quot;Pooling&quot;)]" sap:VirtualizedContainerService.HintSize="410,411" sap2010:WorkflowViewState.IdRef="If_1">
                         <If.Then>
                           <Sequence sap:VirtualizedContainerService.HintSize="376,229" sap2010:WorkflowViewState.IdRef="Sequence_16">
@@ -228,75 +304,28 @@
                 </ui:ForEach.Body>
                 <sap:WorkflowViewStateService.ViewState>
                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                    <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                     <x:Boolean x:Key="IsPinned">False</x:Boolean>
                   </scg:Dictionary>
                 </sap:WorkflowViewStateService.ViewState>
               </ui:ForEach>
-            </Sequence>
-          </ui:CommentOut.Body>
-          <sap:WorkflowViewStateService.ViewState>
-            <scg:Dictionary x:TypeArguments="x:String, x:Object">
-              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
-              <x:Boolean x:Key="IsPinned">False</x:Boolean>
-            </scg:Dictionary>
-          </sap:WorkflowViewStateService.ViewState>
-        </ui:CommentOut>
-        <ui:InvokeCode ContinueOnError="{x:Null}" Code="' Example: Input array&#xD;&#xA;Console.WriteLine(&quot;Prepare DT Report&quot;)&#xD;&#xA;Dim DTReport As New DataTable&#xD;&#xA;DTReport.Columns.Add(&quot;Date&quot;, GetType(String))&#xD;&#xA;DTReport.Columns.Add(&quot;Amount&quot;, GetType(Decimal))&#xD;&#xA;DTReport.Columns.Add(&quot;Type&quot;, GetType(String))&#xD;&#xA;DTReport.Columns.Add(&quot;Description&quot;, GetType(String))&#xD;&#xA;&#xD;&#xA;Console.WriteLine(&quot;Extracting Account Number...&quot;)&#xD;&#xA;Dim accMatch = System.Text.RegularExpressions.Regex.Match(rawText, &quot;:25:(\d+)&quot;)&#xD;&#xA;If accMatch.Success Then&#xD;&#xA;&#x9;accountNumber = accMatch.Groups(1).Value&#xD;&#xA;&#x9;Console.WriteLine(&quot;Account Number Found: &quot; &amp; accountNumber)&#xD;&#xA;Else&#xD;&#xA;&#x9;Console.WriteLine(&quot;Account Number not found.&quot;)&#xD;&#xA;End If&#xD;&#xA;&#xD;&#xA;Dim last3Digits As String = &quot;&quot;&#xD;&#xA;If accountNumber.Length &gt;= 3 Then&#xD;&#xA;&#x9;last3Digits = accountNumber.Substring(accountNumber.Length - 3)&#xD;&#xA;&#x9;Console.WriteLine(&quot;Last 3 digits of Account Number: &quot; &amp; last3Digits)&#xD;&#xA;End If&#xD;&#xA;&#xD;&#xA;' Get indexes of items that contain &quot;Pooling&quot;&#xD;&#xA;Dim indexes = inputArray.&#xD;&#xA;                Select(Function(value, index) New With {Key .Value = value, Key .Index = index}).&#xD;&#xA;                Where(Function(x) (x.Value.ToLower().Contains(&quot;pooling&quot;) Or x.Value.ToLower().Contains(&quot;mdr &quot; +last3Digits)) And  x.Value.ToLower().Contains(&quot;:86:&quot;) ).&#xD;&#xA;                Select(Function(x) x.Index).&#xD;&#xA;                ToArray()&#xD;&#xA;&#xD;&#xA;' Output: indexes() → {1,3} for this example&#xD;&#xA;For Each i In indexes&#xD;&#xA;    Console.WriteLine(&quot;Found 'Pooling' at position: &quot; &amp; i)&#xD;&#xA;&#x9;&#xD;&#xA;&#x9;Dim jurnalInfo As String = inputArray(i-1).ToString.Replace(&quot;:61:&quot;,&quot;&quot;)&#xD;&#xA;&#x9;Console.WriteLine(&quot;Asssign Date &quot; + jurnalInfo.Split(&quot;D&quot;)(0).ToString)&#xD;&#xA;&#x9;Dim dateJurnal As String  &#x9;= &#x9;Datetime.ParseExact(&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;jurnalInfo.Split(&quot;D&quot;)(0).ToString,&quot;yyMMdd&quot;,&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;System.Globalization.CultureInfo.InvariantCulture&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;).ToString(&quot;dd.MM.yyyy&quot;)&#xD;&#xA;&#x9;Console.WriteLine(&quot;Asssign Amount&quot;)&#xD;&#xA;&#x9;Dim amount As String &#x9;&#x9;= CDbl(If(jurnalInfo.ToString.Contains(&quot;,&quot;), jurnalInfo.ToString.Split(&quot;,&quot;)(0).ToString.Split(&quot;D&quot;)(1).tostring.Replace(&quot;\D&quot;,&quot;&quot;), jurnalInfo.ToString.Split(&quot;D&quot;)(1).tostring.Replace(&quot;\D&quot;,&quot;&quot;) )).ToString()&#xD;&#xA;&#x9;Console.WriteLine(&quot;Asssign Type&quot;)&#xD;&#xA;&#x9;Dim type As String&#x9;&#x9;&#x9;&#x9;= If(jurnalInfo.ToString.Contains(&quot;,&quot;), jurnalInfo.ToString.Split(&quot;,&quot;)(0).ToString, jurnalInfo.ToString )&#xD;&#xA;&#x9;Console.WriteLine(type)&#xD;&#xA;&#x9;Type&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;= System.Text.RegularExpressions.Regex.Replace(type, &quot;\d+&quot;, &quot;&quot;).Substring(0,1)&#xD;&#xA;&#x9;Console.WriteLine(&quot;Asssign Description&quot;)&#xD;&#xA;&#x9;Dim Description As String &#x9;= inputArray(i).ToString.Replace(&quot;:86:&quot;,&quot;&quot;)&#xD;&#xA;&#x9;&#xD;&#xA;&#x9;Console.WriteLine(&quot;Asssign to DT&quot;)&#xD;&#xA;&#x9;DTReport.Rows.Add(dateJurnal, amount, type, Description)&#xD;&#xA;&#x9;indexFound = i&#xD;&#xA;Next&#xD;&#xA;&#xD;&#xA;DT = DTReport.Copy()&#xD;&#xA;&#xD;&#xA;&#xD;&#xA;" DisplayName="Invoke Code" sap:VirtualizedContainerService.HintSize="388,165" sap2010:WorkflowViewState.IdRef="InvokeCode_6">
-          <ui:InvokeCode.Arguments>
-            <InArgument x:TypeArguments="s:String[]" x:Key="inputArray">
-              <VisualBasicValue x:TypeArguments="s:String[]" ExpressionText="Text.Split(vbCrLf)" />
-            </InArgument>
-            <OutArgument x:TypeArguments="x:Int32" x:Key="indexFound">
-              <VisualBasicReference x:TypeArguments="x:Int32" ExpressionText="indexFound" />
-            </OutArgument>
-            <InArgument x:TypeArguments="x:String" x:Key="rawText">
-              <VisualBasicValue x:TypeArguments="x:String" ExpressionText="Text" />
-            </InArgument>
-            <OutArgument x:TypeArguments="x:String" x:Key="accountNumber">
-              <VisualBasicReference x:TypeArguments="x:String" ExpressionText="accountNumber" />
-            </OutArgument>
-            <OutArgument x:TypeArguments="sd:DataTable" x:Key="DT">
-              <VisualBasicReference x:TypeArguments="sd:DataTable" ExpressionText="DT" />
-            </OutArgument>
-          </ui:InvokeCode.Arguments>
-          <sap:WorkflowViewStateService.ViewState>
-            <scg:Dictionary x:TypeArguments="x:String, x:Object">
-              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-              <x:Boolean x:Key="IsPinned">False</x:Boolean>
-            </scg:Dictionary>
-          </sap:WorkflowViewStateService.ViewState>
-        </ui:InvokeCode>
-        <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="388,141" sap2010:WorkflowViewState.IdRef="LogMessage_12" Level="Warn" Message="[Text.Split(vbCrLf)(indexFound - 1).ToString.Replace(&quot;:61:&quot;,&quot;&quot;) + vbNewLine + Text.Split(vbCrLf)(indexFound).ToString.Replace(&quot;:86:&quot;,&quot;&quot;)]" />
-        <ui:WriteRange StartingCell="{x:Null}" WorkbookPathResource="{x:Null}" AddHeaders="True" DataTable="[DT]" DisplayName="Write Range Workbook" sap:VirtualizedContainerService.HintSize="388,116" sap2010:WorkflowViewState.IdRef="WriteRange_4" SheetName="Sheet1" WorkbookPath="D:\CODE.ID\Muhammad Rizki Gajah\Ui-Path\AOP\General\PB\Data Test\test2.xlsx">
-          <sap:WorkflowViewStateService.ViewState>
-            <scg:Dictionary x:TypeArguments="x:String, x:Object">
-              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-              <x:Boolean x:Key="IsPinned">False</x:Boolean>
-            </scg:Dictionary>
-          </sap:WorkflowViewStateService.ViewState>
-        </ui:WriteRange>
-      </Sequence>
-      <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="450,52" sap2010:WorkflowViewState.IdRef="CommentOut_13">
-        <ui:CommentOut.Body>
-          <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="492,577" sap2010:WorkflowViewState.IdRef="Sequence_24">
-            <sap:WorkflowViewStateService.ViewState>
-              <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-              </scg:Dictionary>
-            </sap:WorkflowViewStateService.ViewState>
-            <Sequence DisplayName="To DT" sap:VirtualizedContainerService.HintSize="450,368" sap2010:WorkflowViewState.IdRef="Sequence_22">
-              <sap:WorkflowViewStateService.ViewState>
-                <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
-                </scg:Dictionary>
-              </sap:WorkflowViewStateService.ViewState>
-              <ui:InvokeCode ContinueOnError="{x:Null}" Code="' Initialize output variables&#xD;&#xA;'accountNumber = &quot;&quot;&#xD;&#xA;Dim trxType = 1&#xD;&#xA;Dim debitTable = New DataTable()&#xD;&#xA;debitTable.Columns.Add(&quot;Date&quot;, GetType(String))&#xD;&#xA;debitTable.Columns.Add(&quot;Amount&quot;, GetType(Decimal))&#xD;&#xA;debitTable.Columns.Add(&quot;Type&quot;, GetType(String))&#xD;&#xA;debitTable.Columns.Add(&quot;Description&quot;, GetType(String))&#xD;&#xA;&#xD;&#xA;Console.WriteLine(&quot;Extracting Account Number...&quot;)&#xD;&#xA;Dim accMatch = System.Text.RegularExpressions.Regex.Match(rawText, &quot;:25:(\d+)&quot;)&#xD;&#xA;If accMatch.Success Then&#xD;&#xA;&#x9;accountNumber = accMatch.Groups(1).Value&#xD;&#xA;&#x9;Console.WriteLine(&quot;Account Number Found: &quot; &amp; accountNumber)&#xD;&#xA;Else&#xD;&#xA;&#x9;Console.WriteLine(&quot;Account Number not found.&quot;)&#xD;&#xA;End If&#xD;&#xA;&#xD;&#xA;Dim last3Digits As String = &quot;&quot;&#xD;&#xA;If accountNumber.Length &gt;= 3 Then&#xD;&#xA;&#x9;last3Digits = accountNumber.Substring(accountNumber.Length - 3)&#xD;&#xA;&#x9;Console.WriteLine(&quot;Last 3 digits of Account Number: &quot; &amp; last3Digits)&#xD;&#xA;End If&#xD;&#xA;&#xD;&#xA;Console.WriteLine(&quot;Extracting debit transactions...&quot;)&#xD;&#xA;'Dim trxPattern As String = &quot;:61:(\d{6}).*?D(\d+)[,.](\d{2}).*?:86:(.+?)(?=(\n|$)|:61:|:62F:|:64:)&quot;&#xD;&#xA;Dim trxPattern As String = &quot;:61:(\d{6})(.{4})[,.](\d{2}).*?:86:(.+?)(?=(\n|$)|:61:|:62F:|:64:)&quot;&#xD;&#xA;'Dim trxMatches = System.Text.RegularExpressions.Regex.Matches(rawText, trxPattern, System.Text.RegularExpressions.RegexOptions.Singleline)&#xD;&#xA;Dim trxMatches = System.Text.RegularExpressions.Regex.Matches(rawText, trxPattern)&#xD;&#xA;&#xD;&#xA;Console.WriteLine(&quot;Found &quot; &amp; trxMatches.Count.ToString &amp; &quot; debit transactions in rawText&quot;)&#xD;&#xA;&#xD;&#xA;For Each m As System.Text.RegularExpressions.Match In trxMatches&#xD;&#xA;&#x9;Dim trxDate As String = Datetime.ParseExact(&#xD;&#xA;&#x9;&#x9;&#x9;m.Groups(1).Value.ToString,&quot;yyMMdd&quot;,&#xD;&#xA;&#x9;&#x9;&#x9;System.Globalization.CultureInfo.InvariantCulture&#xD;&#xA;&#x9;&#x9;).ToString(&quot;dd.MM.yyyy&quot;)&#xD;&#xA;&#x9;Dim trxAmount As Decimal = Decimal.Parse(m.Groups(2).Value &amp; &quot;.&quot; &amp; m.Groups(3).Value, Globalization.CultureInfo.InvariantCulture)&#xD;&#xA;&#x9;Dim trxTypeStr As String = &quot;Debit&quot;&#xD;&#xA;&#x9;Dim trxDesc As String = m.Groups(4).Value.Trim().Replace(vbLf, &quot;&quot;).Replace(vbCr, &quot;&quot;)&#xD;&#xA;&#xD;&#xA;&#x9;' Debug individual transaction&#xD;&#xA;&#x9;Console.WriteLine(&quot;Checking transaction: &quot; &amp; trxDate &amp; &quot; Amount: &quot; &amp; trxAmount.ToString() &amp; &quot; Desc: &quot; &amp; trxDesc)&#xD;&#xA;&#xD;&#xA;&#x9;If trxDesc.ToLower().Contains(&quot;pooling&quot;) Then&#xD;&#xA;&#x9;&#x9;Console.WriteLine(&quot;→ Matched Pooling Transaction&quot;)&#xD;&#xA;&#x9;&#x9;debitTable.Rows.Add(trxDate, trxAmount, trxTypeStr, trxDesc)&#xD;&#xA;&#x9;Else If trxDesc.Contains(&quot;MDR&quot; &amp; last3Digits) Then&#xD;&#xA;&#x9;&#x9;Console.WriteLine(&quot;→ Matched MDR Transaction&quot;)&#xD;&#xA;&#x9;&#x9;debitTable.Rows.Add(trxDate, trxAmount, trxTypeStr, trxDesc)&#xD;&#xA;&#x9;End If&#xD;&#xA;&#x9;&#xD;&#xA;&#x9;'If trxType = 1 Then&#xD;&#xA;&#x9;&#x9;' Rule Type 1 → Description contains &quot;Pooling&quot;&#xD;&#xA;&#x9;&#x9;'If trxDesc.ToLower().Contains(&quot;pooling&quot;) Then&#xD;&#xA;&#x9;&#x9;&#x9;'Console.WriteLine(&quot;→ Matched Pooling Transaction&quot;)&#xD;&#xA;&#x9;&#x9;&#x9;'debitTable.Rows.Add(trxDate, trxAmount, trxTypeStr, trxDesc)&#xD;&#xA;&#x9;&#x9;'End If&#xD;&#xA;&#x9;'ElseIf trxType = 2 Then&#xD;&#xA;&#x9;&#x9;' Rule Type 2 → Description contains &quot;MDR&quot; followed by last 3 digits of Account Number&#xD;&#xA;&#x9;&#x9;'If trxDesc.Contains(&quot;MDR&quot; &amp; last3Digits) Then&#xD;&#xA;&#x9;&#x9;&#x9;'Console.WriteLine(&quot;→ Matched MDR Transaction&quot;)&#xD;&#xA;&#x9;&#x9;&#x9;'debitTable.Rows.Add(trxDate, trxAmount, trxTypeStr, trxDesc)&#xD;&#xA;&#x9;&#x9;'End If&#xD;&#xA;&#x9;'End If&#xD;&#xA;Next&#xD;&#xA;&#xD;&#xA;DTReport = debitTable.copy()&#xD;&#xA;Console.WriteLine(&quot;Completed. Total filtered transactions: &quot; &amp; debitTable.Rows.Count.ToString())&#xD;&#xA;" DisplayName="Invoke Code" sap:VirtualizedContainerService.HintSize="388,165" sap2010:WorkflowViewState.IdRef="InvokeCode_5">
+              <ui:InvokeCode ContinueOnError="{x:Null}" Code="' Example: Input array&#xA;Console.WriteLine(&quot;Prepare DT Report&quot;)&#xA;Dim DTReport As New DataTable&#xA;DTReport.Columns.Add(&quot;Date&quot;, GetType(String))&#xA;DTReport.Columns.Add(&quot;Amount&quot;, GetType(Decimal))&#xA;DTReport.Columns.Add(&quot;Type&quot;, GetType(String))&#xA;DTReport.Columns.Add(&quot;Description&quot;, GetType(String))&#xA;&#xA;Console.WriteLine(&quot;Extracting Account Number...&quot;)&#xA;Dim accMatch = System.Text.RegularExpressions.Regex.Match(rawText, &quot;:25:(\d+)&quot;)&#xA;If accMatch.Success Then&#xA;&#x9;accountNumber = accMatch.Groups(1).Value&#xA;&#x9;Console.WriteLine(&quot;Account Number Found: &quot; &amp; accountNumber)&#xA;Else&#xA;&#x9;Console.WriteLine(&quot;Account Number not found.&quot;)&#xA;End If&#xA;&#xA;Dim last3Digits As String = &quot;&quot;&#xA;If accountNumber.Length &gt;= 3 Then&#xA;&#x9;last3Digits = accountNumber.Substring(accountNumber.Length - 3)&#xA;&#x9;Console.WriteLine(&quot;Last 3 digits of Account Number: &quot; &amp; last3Digits)&#xA;End If&#xA;&#xA;' Get indexes of items that contain &quot;Pooling&quot;&#xA;Dim indexes = inputArray.&#xA;                Select(Function(value, index) New With {Key .Value = value, Key .Index = index}).&#xA;                Where(Function(x) (x.Value.ToLower().Contains(&quot;pooling&quot;) Or x.Value.ToLower().Contains(&quot;mdr &quot; +last3Digits)) And  x.Value.ToLower().Contains(&quot;:86:&quot;) ).&#xA;                Select(Function(x) x.Index).&#xA;                ToArray()&#xA;&#xA;' Output: indexes() → {1,3} for this example&#xA;For Each i In indexes&#xA;    Console.WriteLine(&quot;Found 'Pooling' at position: &quot; &amp; i)&#xA;&#x9;&#xA;&#x9;Dim jurnalInfo As String = inputArray(i-1).ToString.Replace(&quot;:61:&quot;,&quot;&quot;)&#xA;&#x9;Console.WriteLine(&quot;Asssign Date &quot; + jurnalInfo.Split(&quot;D&quot;)(0).ToString)&#xA;&#x9;Dim dateJurnal As String  &#x9;= &#x9;Datetime.ParseExact(&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;jurnalInfo.Split(&quot;D&quot;)(0).ToString,&quot;yyMMdd&quot;,&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;System.Globalization.CultureInfo.InvariantCulture&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;).ToString(&quot;dd.MM.yyyy&quot;)&#xA;&#x9;Console.WriteLine(&quot;Asssign Amount&quot;)&#xA;&#x9;Dim amount As String &#x9;&#x9;= CDbl(If(jurnalInfo.ToString.Contains(&quot;,&quot;), jurnalInfo.ToString.Split(&quot;,&quot;)(0).ToString.Split(&quot;D&quot;)(1).tostring.Replace(&quot;\D&quot;,&quot;&quot;), jurnalInfo.ToString.Split(&quot;D&quot;)(1).tostring.Replace(&quot;\D&quot;,&quot;&quot;) )).ToString()&#xA;&#x9;Console.WriteLine(&quot;Asssign Type&quot;)&#xA;&#x9;Dim type As String&#x9;&#x9;&#x9;&#x9;= If(jurnalInfo.ToString.Contains(&quot;,&quot;), jurnalInfo.ToString.Split(&quot;,&quot;)(0).ToString, jurnalInfo.ToString )&#xA;&#x9;Console.WriteLine(type)&#xA;&#x9;Type&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;= System.Text.RegularExpressions.Regex.Replace(type, &quot;\d+&quot;, &quot;&quot;).Substring(0,1)&#xA;&#x9;Console.WriteLine(&quot;Asssign Description&quot;)&#xA;&#x9;Dim Description As String &#x9;= inputArray(i).ToString.Replace(&quot;:86:&quot;,&quot;&quot;)&#xA;&#x9;&#xA;&#x9;Console.WriteLine(&quot;Asssign to DT&quot;)&#xA;&#x9;DTReport.Rows.Add(dateJurnal, amount, type, Description)&#xA;&#x9;indexFound = i&#xA;Next&#xA;&#xA;DT = DTReport.Copy()&#xA;&#xA;&#xA;" DisplayName="Invoke Code" sap:VirtualizedContainerService.HintSize="486,165" sap2010:WorkflowViewState.IdRef="InvokeCode_6">
                 <ui:InvokeCode.Arguments>
-                  <InArgument x:TypeArguments="x:String" x:Key="rawText">[Text]</InArgument>
-                  <OutArgument x:TypeArguments="x:String" x:Key="accountNumber">[accountNumber]</OutArgument>
-                  <OutArgument x:TypeArguments="sd:DataTable" x:Key="DTReport">[DT]</OutArgument>
+                  <InArgument x:TypeArguments="s:String[]" x:Key="inputArray">
+                    <VisualBasicValue x:TypeArguments="s:String[]" ExpressionText="arrList" />
+                  </InArgument>
+                  <OutArgument x:TypeArguments="x:Int32" x:Key="indexFound">
+                    <VisualBasicReference x:TypeArguments="x:Int32" ExpressionText="indexFound" />
+                  </OutArgument>
+                  <InArgument x:TypeArguments="x:String" x:Key="rawText">
+                    <VisualBasicValue x:TypeArguments="x:String" ExpressionText="Text" />
+                  </InArgument>
+                  <OutArgument x:TypeArguments="x:String" x:Key="accountNumber">
+                    <VisualBasicReference x:TypeArguments="x:String" ExpressionText="accountNumber" />
+                  </OutArgument>
+                  <OutArgument x:TypeArguments="sd:DataTable" x:Key="DT">
+                    <VisualBasicReference x:TypeArguments="sd:DataTable" ExpressionText="DT" />
+                  </OutArgument>
                 </ui:InvokeCode.Arguments>
                 <sap:WorkflowViewStateService.ViewState>
                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
@@ -305,72 +334,118 @@
                   </scg:Dictionary>
                 </sap:WorkflowViewStateService.ViewState>
               </ui:InvokeCode>
-              <ui:WriteRange StartingCell="{x:Null}" WorkbookPathResource="{x:Null}" AddHeaders="True" DataTable="[DT]" DisplayName="Write Range Workbook" sap:VirtualizedContainerService.HintSize="388,52" sap2010:WorkflowViewState.IdRef="WriteRange_3" SheetName="Sheet1" WorkbookPath="D:\CODE.ID\Muhammad Rizki Gajah\Ui-Path\AOP\General\PB\Data Test\test.xlsx">
+              <ui:WriteRange StartingCell="{x:Null}" WorkbookPathResource="{x:Null}" AddHeaders="True" DataTable="[DT]" DisplayName="Write Range Workbook" sap:VirtualizedContainerService.HintSize="486,116" sap2010:WorkflowViewState.IdRef="WriteRange_4" SheetName="Sheet1" WorkbookPath="D:\CODE.ID\Muhammad Rizki Gajah\Ui-Path\AOP\General\PB\Data Test Treasury\test2.xlsx">
                 <sap:WorkflowViewStateService.ViewState>
                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                    <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                     <x:Boolean x:Key="IsPinned">False</x:Boolean>
                   </scg:Dictionary>
                 </sap:WorkflowViewStateService.ViewState>
               </ui:WriteRange>
             </Sequence>
-            <Sequence DisplayName="To JSON" sap:VirtualizedContainerService.HintSize="450,81" sap2010:WorkflowViewState.IdRef="Sequence_23">
+            <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="548,52" sap2010:WorkflowViewState.IdRef="CommentOut_13">
+              <ui:CommentOut.Body>
+                <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="492,577" sap2010:WorkflowViewState.IdRef="Sequence_24">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <Sequence DisplayName="To DT" sap:VirtualizedContainerService.HintSize="450,368" sap2010:WorkflowViewState.IdRef="Sequence_22">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <ui:InvokeCode ContinueOnError="{x:Null}" Code="' Initialize output variables&#xA;'accountNumber = &quot;&quot;&#xA;Dim trxType = 1&#xA;Dim debitTable = New DataTable()&#xA;debitTable.Columns.Add(&quot;Date&quot;, GetType(String))&#xA;debitTable.Columns.Add(&quot;Amount&quot;, GetType(Decimal))&#xA;debitTable.Columns.Add(&quot;Type&quot;, GetType(String))&#xA;debitTable.Columns.Add(&quot;Description&quot;, GetType(String))&#xA;&#xA;Console.WriteLine(&quot;Extracting Account Number...&quot;)&#xA;Dim accMatch = System.Text.RegularExpressions.Regex.Match(rawText, &quot;:25:(\d+)&quot;)&#xA;If accMatch.Success Then&#xA;&#x9;accountNumber = accMatch.Groups(1).Value&#xA;&#x9;Console.WriteLine(&quot;Account Number Found: &quot; &amp; accountNumber)&#xA;Else&#xA;&#x9;Console.WriteLine(&quot;Account Number not found.&quot;)&#xA;End If&#xA;&#xA;Dim last3Digits As String = &quot;&quot;&#xA;If accountNumber.Length &gt;= 3 Then&#xA;&#x9;last3Digits = accountNumber.Substring(accountNumber.Length - 3)&#xA;&#x9;Console.WriteLine(&quot;Last 3 digits of Account Number: &quot; &amp; last3Digits)&#xA;End If&#xA;&#xA;Console.WriteLine(&quot;Extracting debit transactions...&quot;)&#xA;'Dim trxPattern As String = &quot;:61:(\d{6}).*?D(\d+)[,.](\d{2}).*?:86:(.+?)(?=(\n|$)|:61:|:62F:|:64:)&quot;&#xA;Dim trxPattern As String = &quot;:61:(\d{6})(.{4})[,.](\d{2}).*?:86:(.+?)(?=(\n|$)|:61:|:62F:|:64:)&quot;&#xA;'Dim trxMatches = System.Text.RegularExpressions.Regex.Matches(rawText, trxPattern, System.Text.RegularExpressions.RegexOptions.Singleline)&#xA;Dim trxMatches = System.Text.RegularExpressions.Regex.Matches(rawText, trxPattern)&#xA;&#xA;Console.WriteLine(&quot;Found &quot; &amp; trxMatches.Count.ToString &amp; &quot; debit transactions in rawText&quot;)&#xA;&#xA;For Each m As System.Text.RegularExpressions.Match In trxMatches&#xA;&#x9;Dim trxDate As String = Datetime.ParseExact(&#xA;&#x9;&#x9;&#x9;m.Groups(1).Value.ToString,&quot;yyMMdd&quot;,&#xA;&#x9;&#x9;&#x9;System.Globalization.CultureInfo.InvariantCulture&#xA;&#x9;&#x9;).ToString(&quot;dd.MM.yyyy&quot;)&#xA;&#x9;Dim trxAmount As Decimal = Decimal.Parse(m.Groups(2).Value &amp; &quot;.&quot; &amp; m.Groups(3).Value, Globalization.CultureInfo.InvariantCulture)&#xA;&#x9;Dim trxTypeStr As String = &quot;Debit&quot;&#xA;&#x9;Dim trxDesc As String = m.Groups(4).Value.Trim().Replace(vbLf, &quot;&quot;).Replace(vbCr, &quot;&quot;)&#xA;&#xA;&#x9;' Debug individual transaction&#xA;&#x9;Console.WriteLine(&quot;Checking transaction: &quot; &amp; trxDate &amp; &quot; Amount: &quot; &amp; trxAmount.ToString() &amp; &quot; Desc: &quot; &amp; trxDesc)&#xA;&#xA;&#x9;If trxDesc.ToLower().Contains(&quot;pooling&quot;) Then&#xA;&#x9;&#x9;Console.WriteLine(&quot;→ Matched Pooling Transaction&quot;)&#xA;&#x9;&#x9;debitTable.Rows.Add(trxDate, trxAmount, trxTypeStr, trxDesc)&#xA;&#x9;Else If trxDesc.Contains(&quot;MDR&quot; &amp; last3Digits) Then&#xA;&#x9;&#x9;Console.WriteLine(&quot;→ Matched MDR Transaction&quot;)&#xA;&#x9;&#x9;debitTable.Rows.Add(trxDate, trxAmount, trxTypeStr, trxDesc)&#xA;&#x9;End If&#xA;&#x9;&#xA;&#x9;'If trxType = 1 Then&#xA;&#x9;&#x9;' Rule Type 1 → Description contains &quot;Pooling&quot;&#xA;&#x9;&#x9;'If trxDesc.ToLower().Contains(&quot;pooling&quot;) Then&#xA;&#x9;&#x9;&#x9;'Console.WriteLine(&quot;→ Matched Pooling Transaction&quot;)&#xA;&#x9;&#x9;&#x9;'debitTable.Rows.Add(trxDate, trxAmount, trxTypeStr, trxDesc)&#xA;&#x9;&#x9;'End If&#xA;&#x9;'ElseIf trxType = 2 Then&#xA;&#x9;&#x9;' Rule Type 2 → Description contains &quot;MDR&quot; followed by last 3 digits of Account Number&#xA;&#x9;&#x9;'If trxDesc.Contains(&quot;MDR&quot; &amp; last3Digits) Then&#xA;&#x9;&#x9;&#x9;'Console.WriteLine(&quot;→ Matched MDR Transaction&quot;)&#xA;&#x9;&#x9;&#x9;'debitTable.Rows.Add(trxDate, trxAmount, trxTypeStr, trxDesc)&#xA;&#x9;&#x9;'End If&#xA;&#x9;'End If&#xA;Next&#xA;&#xA;DTReport = debitTable.copy()&#xA;Console.WriteLine(&quot;Completed. Total filtered transactions: &quot; &amp; debitTable.Rows.Count.ToString())&#xA;" DisplayName="Invoke Code" sap:VirtualizedContainerService.HintSize="388,165" sap2010:WorkflowViewState.IdRef="InvokeCode_5">
+                      <ui:InvokeCode.Arguments>
+                        <InArgument x:TypeArguments="x:String" x:Key="rawText">[Text]</InArgument>
+                        <OutArgument x:TypeArguments="x:String" x:Key="accountNumber">[accountNumber]</OutArgument>
+                        <OutArgument x:TypeArguments="sd:DataTable" x:Key="DTReport">[DT]</OutArgument>
+                      </ui:InvokeCode.Arguments>
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                    </ui:InvokeCode>
+                    <ui:WriteRange StartingCell="{x:Null}" WorkbookPathResource="{x:Null}" AddHeaders="True" DataTable="[DT]" DisplayName="Write Range Workbook" sap:VirtualizedContainerService.HintSize="388,52" sap2010:WorkflowViewState.IdRef="WriteRange_3" SheetName="Sheet1" WorkbookPath="D:\CODE.ID\Muhammad Rizki Gajah\Ui-Path\AOP\General\PB\Data Test\test.xlsx">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                    </ui:WriteRange>
+                  </Sequence>
+                  <Sequence DisplayName="To JSON" sap:VirtualizedContainerService.HintSize="450,81" sap2010:WorkflowViewState.IdRef="Sequence_23">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <ui:InvokeCode ContinueOnError="{x:Null}" Code="' Required: Argument rawText (In), transactionsDT (Out), transactionsJSON (Out)&#xA;&#xA;Dim transactionsDT As New DataTable&#xA;transactionsDT.Columns.Add(&quot;Date&quot;, GetType(String))&#xA;transactionsDT.Columns.Add(&quot;Amount&quot;, GetType(Decimal))&#xA;transactionsDT.Columns.Add(&quot;Type&quot;, GetType(String))&#xA;transactionsDT.Columns.Add(&quot;Description&quot;, GetType(String))&#xA;&#xA;' Pattern for ALL transactions (Credit and Debit)&#xA;'Dim trxPattern As String = &quot;:61:(\d{6})(.{4})([CD])(\d+)[,.](\d{2}).*?:86:(.+?)(?=(\n|$)|:61:|:62F:|:64:)&quot;&#xA;Dim trxPattern As String = &quot;:61:(\d{6})(.{4})([CD])(\d+)[,.](\d{2}).*?:86:(.*?)(?=:61:|:62F:|:64:|-\})&quot;&#xA;'Dim trxPattern As String = &quot;:61:(\d{6})(.{4})([CD])(\d+)[,.](\d{2}).*?:86:(.+?)(?=(\n|$))&quot;&#xA;'Dim trxPattern As String = &quot;:61:(\d{6}).*?[CD](\d+)[,.](\d{2}).*?:86:(.+?)(?=(\n|$|:61:))&quot;&#xA;Dim trxMatches = System.Text.RegularExpressions.Regex.Matches(rawText, trxPattern, System.Text.RegularExpressions.RegexOptions.Singleline)&#xA;&#xA;&#xA;Console.WriteLine(&quot;Found &quot; &amp; trxMatches.Count &amp; &quot; transactions&quot;)&#xA;&#xA;For Each m As System.Text.RegularExpressions.Match In trxMatches&#xA;    Dim trxDate As String = m.Groups(1).Value  ' YYMMDD&#xA;    Dim trxSign As String = m.Groups(3).Value  ' C or D → Credit/Debit&#xA;    Dim trxAmount As Decimal = Decimal.Parse(m.Groups(4).Value &amp; &quot;.&quot; &amp; m.Groups(5).Value, Globalization.CultureInfo.InvariantCulture)&#xA;    Dim trxDesc As String = m.Groups(6).Value.Trim()&#xA;    Dim trxType As String = If(trxSign = &quot;D&quot;, &quot;Debit&quot;, &quot;Credit&quot;)&#xA;&#xA;    transactionsDT.Rows.Add(trxDate, trxAmount, trxType, trxDesc)&#xA;Next&#xA;&#xA;' Serialize to JSON using simple StringBuilder approach (because JavaScriptSerializer doesn't work without Imports)&#xA;Dim sb As New System.Text.StringBuilder&#xA;sb.Append(&quot;{&quot;)&#xA;&#xA;For i As Integer = 0 To transactionsDT.Rows.Count - 1&#xA;&#x9;Dim row = transactionsDT.Rows(i)&#xA;&#x9;sb.Append( Chr(34) + i.ToString + Chr(34) + &quot; : {&quot;)&#xA;&#x9;sb.AppendFormat(&quot;&quot;&quot;Date&quot;&quot;:&quot;&quot;{0}&quot;&quot;,&quot;, row(&quot;Date&quot;))&#xA;&#x9;sb.AppendFormat(&quot;&quot;&quot;Amount&quot;&quot;:&quot;&quot;{0}&quot;&quot;,&quot;, row(&quot;Amount&quot;))&#xA;&#x9;sb.AppendFormat(&quot;&quot;&quot;Type&quot;&quot;:&quot;&quot;{0}&quot;&quot;,&quot;, row(&quot;Type&quot;))&#xA;&#x9;sb.AppendFormat(&quot;&quot;&quot;Description&quot;&quot;:&quot;&quot;{0}&quot;&quot;&quot;, row(&quot;Description&quot;).ToString.Replace(&quot;&quot;&quot;&quot;,&quot;\&quot;&quot;&quot;))&#xA;&#x9;sb.Append(&quot;}&quot;)&#xA;&#x9;If i &lt; transactionsDT.Rows.Count - 1 Then sb.Append(&quot;,&quot;)&#xA;Next&#xA;sb.Append(&quot;}&quot;)&#xA;&#xA;transactionsJSON = sb.ToString()&#xA;'transactionsJSON = &quot;{&quot;&quot;transactions&quot;&quot;:&quot; &amp; sb.ToString() &amp; &quot;}&quot;&#xA;&#xA;Console.WriteLine(&quot;Completed parsing transactions&quot;)&#xA;" DisplayName="Invoke Code" sap:VirtualizedContainerService.HintSize="388,165" sap2010:WorkflowViewState.IdRef="InvokeCode_3">
+                      <ui:InvokeCode.Arguments>
+                        <OutArgument x:TypeArguments="x:String" x:Key="transactionsJSON">[Text]</OutArgument>
+                        <InArgument x:TypeArguments="x:String" x:Key="rawText">[Text]</InArgument>
+                      </ui:InvokeCode.Arguments>
+                    </ui:InvokeCode>
+                    <ui:DeserializeJson x:TypeArguments="njl:JObject" JsonSample="{x:Null}" DisplayName="Deserialize JSON" sap:VirtualizedContainerService.HintSize="388,90" sap2010:WorkflowViewState.IdRef="DeserializeJson`1_2" JsonObject="[jsonData]" JsonString="[Text]" />
+                    <ui:DeserializeJsonArray DisplayName="Deserialize JSON Array" sap:VirtualizedContainerService.HintSize="388,60" sap2010:WorkflowViewState.IdRef="DeserializeJsonArray_2" JsonArray="[testJArray]" JsonString="[Text]" />
+                  </Sequence>
+                </Sequence>
+              </ui:CommentOut.Body>
               <sap:WorkflowViewStateService.ViewState>
                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                   <x:Boolean x:Key="IsExpanded">False</x:Boolean>
                   <x:Boolean x:Key="IsPinned">False</x:Boolean>
                 </scg:Dictionary>
               </sap:WorkflowViewStateService.ViewState>
-              <ui:InvokeCode ContinueOnError="{x:Null}" Code="' Required: Argument rawText (In), transactionsDT (Out), transactionsJSON (Out)&#xA;&#xA;Dim transactionsDT As New DataTable&#xA;transactionsDT.Columns.Add(&quot;Date&quot;, GetType(String))&#xA;transactionsDT.Columns.Add(&quot;Amount&quot;, GetType(Decimal))&#xA;transactionsDT.Columns.Add(&quot;Type&quot;, GetType(String))&#xA;transactionsDT.Columns.Add(&quot;Description&quot;, GetType(String))&#xA;&#xA;' Pattern for ALL transactions (Credit and Debit)&#xA;'Dim trxPattern As String = &quot;:61:(\d{6})(.{4})([CD])(\d+)[,.](\d{2}).*?:86:(.+?)(?=(\n|$)|:61:|:62F:|:64:)&quot;&#xA;Dim trxPattern As String = &quot;:61:(\d{6})(.{4})([CD])(\d+)[,.](\d{2}).*?:86:(.*?)(?=:61:|:62F:|:64:|-\})&quot;&#xA;'Dim trxPattern As String = &quot;:61:(\d{6})(.{4})([CD])(\d+)[,.](\d{2}).*?:86:(.+?)(?=(\n|$))&quot;&#xA;'Dim trxPattern As String = &quot;:61:(\d{6}).*?[CD](\d+)[,.](\d{2}).*?:86:(.+?)(?=(\n|$|:61:))&quot;&#xA;Dim trxMatches = System.Text.RegularExpressions.Regex.Matches(rawText, trxPattern, System.Text.RegularExpressions.RegexOptions.Singleline)&#xA;&#xA;&#xA;Console.WriteLine(&quot;Found &quot; &amp; trxMatches.Count &amp; &quot; transactions&quot;)&#xA;&#xA;For Each m As System.Text.RegularExpressions.Match In trxMatches&#xA;    Dim trxDate As String = m.Groups(1).Value  ' YYMMDD&#xA;    Dim trxSign As String = m.Groups(3).Value  ' C or D → Credit/Debit&#xA;    Dim trxAmount As Decimal = Decimal.Parse(m.Groups(4).Value &amp; &quot;.&quot; &amp; m.Groups(5).Value, Globalization.CultureInfo.InvariantCulture)&#xA;    Dim trxDesc As String = m.Groups(6).Value.Trim()&#xA;    Dim trxType As String = If(trxSign = &quot;D&quot;, &quot;Debit&quot;, &quot;Credit&quot;)&#xA;&#xA;    transactionsDT.Rows.Add(trxDate, trxAmount, trxType, trxDesc)&#xA;Next&#xA;&#xA;' Serialize to JSON using simple StringBuilder approach (because JavaScriptSerializer doesn't work without Imports)&#xA;Dim sb As New System.Text.StringBuilder&#xA;sb.Append(&quot;{&quot;)&#xA;&#xA;For i As Integer = 0 To transactionsDT.Rows.Count - 1&#xA;&#x9;Dim row = transactionsDT.Rows(i)&#xA;&#x9;sb.Append( Chr(34) + i.ToString + Chr(34) + &quot; : {&quot;)&#xA;&#x9;sb.AppendFormat(&quot;&quot;&quot;Date&quot;&quot;:&quot;&quot;{0}&quot;&quot;,&quot;, row(&quot;Date&quot;))&#xA;&#x9;sb.AppendFormat(&quot;&quot;&quot;Amount&quot;&quot;:&quot;&quot;{0}&quot;&quot;,&quot;, row(&quot;Amount&quot;))&#xA;&#x9;sb.AppendFormat(&quot;&quot;&quot;Type&quot;&quot;:&quot;&quot;{0}&quot;&quot;,&quot;, row(&quot;Type&quot;))&#xA;&#x9;sb.AppendFormat(&quot;&quot;&quot;Description&quot;&quot;:&quot;&quot;{0}&quot;&quot;&quot;, row(&quot;Description&quot;).ToString.Replace(&quot;&quot;&quot;&quot;,&quot;\&quot;&quot;&quot;))&#xA;&#x9;sb.Append(&quot;}&quot;)&#xA;&#x9;If i &lt; transactionsDT.Rows.Count - 1 Then sb.Append(&quot;,&quot;)&#xA;Next&#xA;sb.Append(&quot;}&quot;)&#xA;&#xA;transactionsJSON = sb.ToString()&#xA;'transactionsJSON = &quot;{&quot;&quot;transactions&quot;&quot;:&quot; &amp; sb.ToString() &amp; &quot;}&quot;&#xA;&#xA;Console.WriteLine(&quot;Completed parsing transactions&quot;)&#xA;" DisplayName="Invoke Code" sap:VirtualizedContainerService.HintSize="388,165" sap2010:WorkflowViewState.IdRef="InvokeCode_3">
-                <ui:InvokeCode.Arguments>
-                  <OutArgument x:TypeArguments="x:String" x:Key="transactionsJSON">[Text]</OutArgument>
-                  <InArgument x:TypeArguments="x:String" x:Key="rawText">[Text]</InArgument>
-                </ui:InvokeCode.Arguments>
-              </ui:InvokeCode>
-              <ui:DeserializeJson x:TypeArguments="njl:JObject" JsonSample="{x:Null}" DisplayName="Deserialize JSON" sap:VirtualizedContainerService.HintSize="388,90" sap2010:WorkflowViewState.IdRef="DeserializeJson`1_2" JsonObject="[jsonData]" JsonString="[Text]" />
-              <ui:DeserializeJsonArray DisplayName="Deserialize JSON Array" sap:VirtualizedContainerService.HintSize="388,60" sap2010:WorkflowViewState.IdRef="DeserializeJsonArray_2" JsonArray="[testJArray]" JsonString="[Text]" />
-            </Sequence>
-          </Sequence>
-        </ui:CommentOut.Body>
-        <sap:WorkflowViewStateService.ViewState>
-          <scg:Dictionary x:TypeArguments="x:String, x:Object">
-            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
-            <x:Boolean x:Key="IsPinned">False</x:Boolean>
-          </scg:Dictionary>
-        </sap:WorkflowViewStateService.ViewState>
-      </ui:CommentOut>
-      <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="450,52" sap2010:WorkflowViewState.IdRef="CommentOut_11">
-        <ui:CommentOut.Body>
-          <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="376,253" sap2010:WorkflowViewState.IdRef="Sequence_20">
-            <sap:WorkflowViewStateService.ViewState>
-              <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-              </scg:Dictionary>
-            </sap:WorkflowViewStateService.ViewState>
-            <ui:InvokeCode ContinueOnError="{x:Null}" Code="Dim resultDict As New System.Collections.Generic.Dictionary(Of String, Object)()&#xA;Dim transactionsList As New System.Collections.Generic.List(Of Object)()&#xA;&#xA;' Extract Account Number&#xA;System.Console.WriteLine(&quot;Extracting Account Number...&quot;)&#xA;Dim accountNumber As String = &quot;&quot;&#xA;Dim accMatch = System.Text.RegularExpressions.Regex.Match(rawText, &quot;:25:(\d+)&quot;)&#xA;If accMatch.Success Then&#xA;&#x9;accountNumber = accMatch.Groups(1).Value&#xA;&#x9;System.Console.WriteLine(&quot;Account Number Found: &quot; &amp; accountNumber)&#xA;Else&#xA;&#x9;System.Console.WriteLine(&quot;Account Number not found.&quot;)&#xA;End If&#xA;resultDict(&quot;AccountNumber&quot;) = accountNumber&#xA;&#xA;' Get Last 3 Digits for MDR&#xA;Dim last3Digits As String = &quot;&quot;&#xA;If accountNumber.Length &gt;= 3 Then last3Digits = accountNumber.Substring(accountNumber.Length - 3)&#xA;&#xA;' Regex pattern for debit transactions&#xA;'Dim trxPattern As String = &quot;:61:(\d{6}).*?D(\d+)[,.](\d{2}).*?:86:(.+?)(?=(\n|$)|:61:|:62F:|:64:)&quot;&#xA;Dim trxPattern As String = &quot;:61:(\d{6})(.{4})[,.](\d{2}).*?:86:(.+?)(?=(\n|$)|:61:|:62F:|:64:)&quot;&#xA;Dim trxMatches = System.Text.RegularExpressions.Regex.Matches(rawText, trxPattern)&#xA;&#xA;System.Console.WriteLine(&quot;Found &quot; &amp; trxMatches.Count.ToString &amp; &quot; debit transactions in rawText&quot;)&#xA;&#xA;For Each m As System.Text.RegularExpressions.Match In trxMatches&#xA;&#x9;Dim trxDate As String = m.Groups(1).Value&#xA;&#x9;Dim trxAmount As Decimal = Decimal.Parse(m.Groups(2).Value &amp; &quot;.&quot; &amp; m.Groups(3).Value, System.Globalization.CultureInfo.InvariantCulture)&#xA;&#x9;Dim trxDesc As String = m.Groups(4).Value.Trim().Replace(vbLf, &quot;&quot;).Replace(vbCr, &quot;&quot;)&#xA;&#xA;&#x9;If trxType = 1 AndAlso trxDesc.ToLower().Contains(&quot;pooling&quot;) Then&#xA;&#x9;&#x9;transactionsList.Add(New System.Collections.Generic.Dictionary(Of String, Object) From {&#xA;&#x9;&#x9;&#x9;{&quot;Date&quot;, trxDate},&#xA;&#x9;&#x9;&#x9;{&quot;Amount&quot;, trxAmount},&#xA;&#x9;&#x9;&#x9;{&quot;Type&quot;, &quot;Debit&quot;},&#xA;&#x9;&#x9;&#x9;{&quot;Description&quot;, trxDesc}&#xA;&#x9;&#x9;})&#xA;&#x9;ElseIf trxType = 2 AndAlso trxDesc.Contains(&quot;MDR&quot; &amp; last3Digits) Then&#xA;&#x9;&#x9;transactionsList.Add(New System.Collections.Generic.Dictionary(Of String, Object) From {&#xA;&#x9;&#x9;&#x9;{&quot;Date&quot;, trxDate},&#xA;&#x9;&#x9;&#x9;{&quot;Amount&quot;, trxAmount},&#xA;&#x9;&#x9;&#x9;{&quot;Type&quot;, &quot;Debit&quot;},&#xA;&#x9;&#x9;&#x9;{&quot;Description&quot;, trxDesc}&#xA;&#x9;&#x9;})&#xA;&#x9;End If&#xA;Next&#xA;&#xA;resultDict(&quot;Transactions&quot;) = transactionsList&#xA;&#xA;' Serialize with Newtonsoft.Json&#xA;jsonResult = Newtonsoft.Json.JsonConvert.SerializeObject(resultDict)&#xA;&#xA;System.Console.WriteLine(&quot;JSON Conversion Completed.&quot;)&#xA;" DisplayName="Invoke Code" sap:VirtualizedContainerService.HintSize="334,165" sap2010:WorkflowViewState.IdRef="InvokeCode_4">
-              <ui:InvokeCode.Arguments>
-                <InArgument x:TypeArguments="x:Int32" x:Key="trxType">1</InArgument>
-                <OutArgument x:TypeArguments="x:String" x:Key="jsonResult">[Text]</OutArgument>
-                <InArgument x:TypeArguments="x:String" x:Key="rawText">[Text]</InArgument>
-              </ui:InvokeCode.Arguments>
+            </ui:CommentOut>
+            <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="548,52" sap2010:WorkflowViewState.IdRef="CommentOut_11">
+              <ui:CommentOut.Body>
+                <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="376,253" sap2010:WorkflowViewState.IdRef="Sequence_20">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ui:InvokeCode ContinueOnError="{x:Null}" Code="Dim resultDict As New System.Collections.Generic.Dictionary(Of String, Object)()&#xA;Dim transactionsList As New System.Collections.Generic.List(Of Object)()&#xA;&#xA;' Extract Account Number&#xA;System.Console.WriteLine(&quot;Extracting Account Number...&quot;)&#xA;Dim accountNumber As String = &quot;&quot;&#xA;Dim accMatch = System.Text.RegularExpressions.Regex.Match(rawText, &quot;:25:(\d+)&quot;)&#xA;If accMatch.Success Then&#xA;&#x9;accountNumber = accMatch.Groups(1).Value&#xA;&#x9;System.Console.WriteLine(&quot;Account Number Found: &quot; &amp; accountNumber)&#xA;Else&#xA;&#x9;System.Console.WriteLine(&quot;Account Number not found.&quot;)&#xA;End If&#xA;resultDict(&quot;AccountNumber&quot;) = accountNumber&#xA;&#xA;' Get Last 3 Digits for MDR&#xA;Dim last3Digits As String = &quot;&quot;&#xA;If accountNumber.Length &gt;= 3 Then last3Digits = accountNumber.Substring(accountNumber.Length - 3)&#xA;&#xA;' Regex pattern for debit transactions&#xA;'Dim trxPattern As String = &quot;:61:(\d{6}).*?D(\d+)[,.](\d{2}).*?:86:(.+?)(?=(\n|$)|:61:|:62F:|:64:)&quot;&#xA;Dim trxPattern As String = &quot;:61:(\d{6})(.{4})[,.](\d{2}).*?:86:(.+?)(?=(\n|$)|:61:|:62F:|:64:)&quot;&#xA;Dim trxMatches = System.Text.RegularExpressions.Regex.Matches(rawText, trxPattern)&#xA;&#xA;System.Console.WriteLine(&quot;Found &quot; &amp; trxMatches.Count.ToString &amp; &quot; debit transactions in rawText&quot;)&#xA;&#xA;For Each m As System.Text.RegularExpressions.Match In trxMatches&#xA;&#x9;Dim trxDate As String = m.Groups(1).Value&#xA;&#x9;Dim trxAmount As Decimal = Decimal.Parse(m.Groups(2).Value &amp; &quot;.&quot; &amp; m.Groups(3).Value, System.Globalization.CultureInfo.InvariantCulture)&#xA;&#x9;Dim trxDesc As String = m.Groups(4).Value.Trim().Replace(vbLf, &quot;&quot;).Replace(vbCr, &quot;&quot;)&#xA;&#xA;&#x9;If trxType = 1 AndAlso trxDesc.ToLower().Contains(&quot;pooling&quot;) Then&#xA;&#x9;&#x9;transactionsList.Add(New System.Collections.Generic.Dictionary(Of String, Object) From {&#xA;&#x9;&#x9;&#x9;{&quot;Date&quot;, trxDate},&#xA;&#x9;&#x9;&#x9;{&quot;Amount&quot;, trxAmount},&#xA;&#x9;&#x9;&#x9;{&quot;Type&quot;, &quot;Debit&quot;},&#xA;&#x9;&#x9;&#x9;{&quot;Description&quot;, trxDesc}&#xA;&#x9;&#x9;})&#xA;&#x9;ElseIf trxType = 2 AndAlso trxDesc.Contains(&quot;MDR&quot; &amp; last3Digits) Then&#xA;&#x9;&#x9;transactionsList.Add(New System.Collections.Generic.Dictionary(Of String, Object) From {&#xA;&#x9;&#x9;&#x9;{&quot;Date&quot;, trxDate},&#xA;&#x9;&#x9;&#x9;{&quot;Amount&quot;, trxAmount},&#xA;&#x9;&#x9;&#x9;{&quot;Type&quot;, &quot;Debit&quot;},&#xA;&#x9;&#x9;&#x9;{&quot;Description&quot;, trxDesc}&#xA;&#x9;&#x9;})&#xA;&#x9;End If&#xA;Next&#xA;&#xA;resultDict(&quot;Transactions&quot;) = transactionsList&#xA;&#xA;' Serialize with Newtonsoft.Json&#xA;jsonResult = Newtonsoft.Json.JsonConvert.SerializeObject(resultDict)&#xA;&#xA;System.Console.WriteLine(&quot;JSON Conversion Completed.&quot;)&#xA;" DisplayName="Invoke Code" sap:VirtualizedContainerService.HintSize="334,165" sap2010:WorkflowViewState.IdRef="InvokeCode_4">
+                    <ui:InvokeCode.Arguments>
+                      <InArgument x:TypeArguments="x:Int32" x:Key="trxType">1</InArgument>
+                      <OutArgument x:TypeArguments="x:String" x:Key="jsonResult">[Text]</OutArgument>
+                      <InArgument x:TypeArguments="x:String" x:Key="rawText">[Text]</InArgument>
+                    </ui:InvokeCode.Arguments>
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                  </ui:InvokeCode>
+                </Sequence>
+              </ui:CommentOut.Body>
               <sap:WorkflowViewStateService.ViewState>
                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
                   <x:Boolean x:Key="IsPinned">False</x:Boolean>
                 </scg:Dictionary>
               </sap:WorkflowViewStateService.ViewState>
-            </ui:InvokeCode>
+            </ui:CommentOut>
           </Sequence>
-        </ui:CommentOut.Body>
-        <sap:WorkflowViewStateService.ViewState>
-          <scg:Dictionary x:TypeArguments="x:String, x:Object">
-            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
-            <x:Boolean x:Key="IsPinned">False</x:Boolean>
-          </scg:Dictionary>
-        </sap:WorkflowViewStateService.ViewState>
-      </ui:CommentOut>
-    </Sequence>
-    <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="512,52" sap2010:WorkflowViewState.IdRef="CommentOut_3">
+        </Sequence>
+      </ui:CommentOut.Body>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:CommentOut>
+    <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="472,52" sap2010:WorkflowViewState.IdRef="CommentOut_3">
       <ui:CommentOut.Body>
         <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="376,169" sap2010:WorkflowViewState.IdRef="Sequence_8">
           <sap:WorkflowViewStateService.ViewState>
@@ -413,7 +488,7 @@
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
     </ui:CommentOut>
-    <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="512,52" sap2010:WorkflowViewState.IdRef="CommentOut_1">
+    <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="472,52" sap2010:WorkflowViewState.IdRef="CommentOut_1">
       <ui:CommentOut.Body>
         <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="476,443" sap2010:WorkflowViewState.IdRef="Sequence_5">
           <sap:WorkflowViewStateService.ViewState>
@@ -450,7 +525,7 @@
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
     </ui:CommentOut>
-    <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="512,52" sap2010:WorkflowViewState.IdRef="CommentOut_2">
+    <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="472,52" sap2010:WorkflowViewState.IdRef="CommentOut_2">
       <ui:CommentOut.Body>
         <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="452,545" sap2010:WorkflowViewState.IdRef="Sequence_7">
           <sap:WorkflowViewStateService.ViewState>
