@@ -1,0 +1,608 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Permata" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:ms="clr-namespace:My_Library.String_Manipulator;assembly=My_Library" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="DT_Main" Type="InOutArgument(sd:DataTable)" />
+    <x:Property Name="DT_mutasiRaw" Type="InOutArgument(sd:DataTable)" />
+    <x:Property Name="DT_MappingFiltered" Type="InArgument(sd:DataTable)" />
+    <x:Property Name="DT_Rules" Type="InArgument(sd:DataTable)" />
+    <x:Property Name="fileExtention" Type="InArgument(x:String)" />
+    <x:Property Name="FileMutasi" Type="InArgument(x:String)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap:VirtualizedContainerService.HintSize>1205,3282</sap:VirtualizedContainerService.HintSize>
+  <sap2010:WorkflowViewState.IdRef>Permata_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>UiPath.DataTableUtilities</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+      <x:String>UiPath.CSV</x:String>
+      <x:String>UiPath.CSV.Activities</x:String>
+      <x:String>My_Library.String_Manipulator</x:String>
+      <x:String>System.Text.RegularExpressions</x:String>
+      <x:String>System.Activities.Runtime.Collections</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>Microsoft.Win32.Primitives</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>System.Data.SqlClient</AssemblyReference>
+      <AssemblyReference>My_Library</AssemblyReference>
+      <AssemblyReference>System.Text.RegularExpressions</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>System.Linq.Async.Queryable</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Linq.Parallel</AssemblyReference>
+      <AssemblyReference>System.Collections.Immutable</AssemblyReference>
+      <AssemblyReference>System.Linq.Queryable</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Permata" sap:VirtualizedContainerService.HintSize="887,3217" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <Sequence DisplayName="Mutasi Check" sap:VirtualizedContainerService.HintSize="845,3129" sap2010:WorkflowViewState.IdRef="Sequence_11">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="783,52" sap2010:WorkflowViewState.IdRef="LogMessage_1" Message="[&quot;Mutasi recognize as '&quot; + DT_MappingFiltered(0)(&quot;Bank Name&quot;).toString + &quot;'&quot;]">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </ui:LogMessage>
+      <If Condition="[fileExtention.Trim.ToLower.Contains(&quot;csv&quot;)]" DisplayName="CSV" sap:VirtualizedContainerService.HintSize="783,2834" sap2010:WorkflowViewState.IdRef="If_4">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+        <If.Then>
+          <Sequence sap:VirtualizedContainerService.HintSize="749,2652" sap2010:WorkflowViewState.IdRef="Sequence_12">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="707,52" sap2010:WorkflowViewState.IdRef="CommentOut_2">
+              <ui:CommentOut.Body>
+                <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="376,224" sap2010:WorkflowViewState.IdRef="Sequence_21">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ui:ReadCsvFile FilePath="{x:Null}" PathResource="{x:Null}" DataTable="[DT_MutasiRaw]" Delimitator="Comma" DelimitatorForViewModel="Comma" DisplayName="Read CSV" sap:VirtualizedContainerService.HintSize="334,136" sap2010:WorkflowViewState.IdRef="ReadCsvFile_2">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                  </ui:ReadCsvFile>
+                </Sequence>
+              </ui:CommentOut.Body>
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+            </ui:CommentOut>
+            <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="707,52" sap2010:WorkflowViewState.IdRef="CommentOut_4">
+              <ui:CommentOut.Body>
+                <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="376,253" sap2010:WorkflowViewState.IdRef="Sequence_23">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ui:InvokeCode ContinueOnError="{x:Null}" Code="' Arguments:&#xD;&#xA;'   filePath (In, String)&#xD;&#xA;'   dt (Out, DataTable)&#xD;&#xA;&#xD;&#xA;Console.WriteLine(&quot;Preparing CSV Config&quot;)&#xD;&#xA;&#xD;&#xA;Dim config As New CsvHelper.Configuration.CsvConfiguration(System.Globalization.CultureInfo.InvariantCulture)&#xD;&#xA;config.HasHeaderRecord = True  ' no headers in file&#xD;&#xA;config.Delimiter = &quot;,&quot;&#xD;&#xA;config.IgnoreBlankLines = True&#xD;&#xA;config.TrimOptions = CsvHelper.Configuration.TrimOptions.Trim&#xD;&#xA;config.BadDataFound = Nothing&#xD;&#xA;config.MissingFieldFound = Nothing  ' &lt;-- prevent MissingFieldException&#xD;&#xA;&#xD;&#xA;Console.WriteLine(&quot;📂 Reading CSV from: &quot; &amp; filePath)&#xD;&#xA;&#xD;&#xA;Using stream As New FileStream(filePath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite)&#xD;&#xA;    Using reader As New StreamReader(stream)&#xD;&#xA;        Using csv As New CsvHelper.CsvReader(reader, config)&#xD;&#xA;            Using dr As New CsvHelper.CsvDataReader(csv)&#xD;&#xA;                dt = New DataTable()&#xD;&#xA;                Try&#xD;&#xA;                    dt.Load(dr)&#xD;&#xA;                Catch ex As Exception&#xD;&#xA;                    Console.WriteLine(&quot;⚠️ Error loading CSV into DataTable: &quot; &amp; ex.Message)&#xD;&#xA;                End Try&#xD;&#xA;            End Using&#xD;&#xA;        End Using&#xD;&#xA;    End Using&#xD;&#xA;End Using&#xD;&#xA;&#xD;&#xA;' Add custom headers&#xD;&#xA;Dim headers As String() = {&#xD;&#xA;    &quot;Transaction Date&quot;, &quot;Value Date&quot;, &quot;Transaction Code&quot;, &quot;Transaction Type&quot;, &#xD;&#xA;    &quot;Amount&quot;, &quot;Column6&quot;, &quot;Cheque Number.&quot;, &quot;Reference Number&quot;, &#xD;&#xA;    &quot;Description&quot;, &quot;Credit&quot;, &quot;Customer Reference Number&quot;&#xD;&#xA;}&#xD;&#xA;&#xD;&#xA;While dt.Columns.Count &lt; headers.Length&#xD;&#xA;    dt.Columns.Add(&quot;Extra_&quot; &amp; (dt.Columns.Count + 1).ToString())&#xD;&#xA;End While&#xD;&#xA;&#xD;&#xA;For i As Integer = 0 To headers.Length - 1&#xD;&#xA;    dt.Columns(i).ColumnName = dt(0)(i).toString&#xD;&#xA;Next&#xD;&#xA;&#xD;&#xA;' 🔧 Make all columns writable&#xD;&#xA;Console.WriteLine(&quot;🔧 Make sure all columns are writable&quot;)&#xD;&#xA;For Each col As DataColumn In dt.Columns&#xD;&#xA;    col.ReadOnly = False&#xD;&#xA;Next&#xD;&#xA;&#xD;&#xA;Console.WriteLine(&quot;✅ CSV loaded. Total Rows: &quot; &amp; dt.Rows.Count &amp; &quot;, Columns: &quot; &amp; dt.Columns.Count)&#xD;&#xA;&#xD;&#xA;' 🔹 Clean tabs/spaces in each cell&#xD;&#xA;For r As Integer = 0 To dt.Rows.Count - 1&#xD;&#xA;    For c As Integer = 0 To dt.Columns.Count - 1&#xD;&#xA;        If Not IsDBNull(dt.Rows(r)(c)) Then&#xD;&#xA;            Dim beforeValue As String = dt.Rows(r)(c).ToString()&#xD;&#xA;            Dim afterValue As String = beforeValue.Replace(vbTab, &quot;&quot;).Trim()&#xD;&#xA;            If beforeValue &lt;&gt; afterValue Then&#xD;&#xA;                Console.WriteLine($&quot;🧹 Row {r + 1}, Col {dt.Columns(c).ColumnName}: '{beforeValue}' -&gt; '{afterValue}'&quot;)&#xD;&#xA;            End If&#xD;&#xA;            dt.Rows(r)(c) = afterValue&#xD;&#xA;        End If&#xD;&#xA;    Next&#xD;&#xA;Next&#xD;&#xA;&#xD;&#xA;' 🔹 Convert numeric columns to standard number format&#xD;&#xA;Dim numericCols As String() = {&quot;Debit&quot;, &quot;Credit&quot;, &quot;Unknown 5&quot;}&#xD;&#xA;For Each colName In numericCols&#xD;&#xA;    If dt.Columns.Contains(colName) Then&#xD;&#xA;        For Each row As DataRow In dt.Rows&#xD;&#xA;            Dim val As String = row(colName).ToString().Replace(&quot;,&quot;, &quot;&quot;).Trim()&#xD;&#xA;            Dim num As Double&#xD;&#xA;            If Double.TryParse(val, System.Globalization.NumberStyles.Any, System.Globalization.CultureInfo.InvariantCulture, num) Then&#xD;&#xA;                row(colName) = num&#xD;&#xA;            End If&#xD;&#xA;        Next&#xD;&#xA;    End If&#xD;&#xA;Next&#xD;&#xA;&#xD;&#xA;Console.WriteLine(&quot;✨ Cleanup finished successfully.&quot;)&#xD;&#xA;" DisplayName="Extract mutasi" sap:VirtualizedContainerService.HintSize="334,165" sap2010:WorkflowViewState.IdRef="InvokeCode_2">
+                    <ui:InvokeCode.Arguments>
+                      <OutArgument x:TypeArguments="sd:DataTable" x:Key="dt">[DT_mutasiRaw]</OutArgument>
+                      <InArgument x:TypeArguments="x:String" x:Key="filePath">[FileMutasi.ToString]</InArgument>
+                    </ui:InvokeCode.Arguments>
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                  </ui:InvokeCode>
+                </Sequence>
+              </ui:CommentOut.Body>
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+            </ui:CommentOut>
+            <TryCatch DisplayName="Extract Mutasi" sap:VirtualizedContainerService.HintSize="707,52" sap2010:WorkflowViewState.IdRef="TryCatch_2">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <TryCatch.Try>
+                <ui:InvokeCode ContinueOnError="{x:Null}" Code="' Arguments:&#xA;'   filePath (In, String)&#xA;'   dt (Out, DataTable)&#xA;&#xA;Console.WriteLine(&quot;📂 Reading CSV from: &quot; &amp; filePath)&#xA;&#xA;Dim config As New CsvHelper.Configuration.CsvConfiguration(System.Globalization.CultureInfo.InvariantCulture)&#xA;config.HasHeaderRecord = True  ' CSV does not provide headers&#xA;config.Delimiter = &quot;,&quot;&#xA;config.IgnoreBlankLines = True&#xA;config.TrimOptions = CsvHelper.Configuration.TrimOptions.Trim&#xA;config.BadDataFound = Nothing&#xA;&#xA;Using stream As New FileStream(filePath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite)&#xA;    Using reader As New StreamReader(stream)&#xA;        Using csv As New CsvHelper.CsvReader(reader, config)&#xA;            Using dr As New CsvHelper.CsvDataReader(csv)&#xA;                dt = New DataTable()&#xA;                dt.Load(dr)&#xA;            End Using&#xA;        End Using&#xA;    End Using&#xA;End Using&#xA;&#xA;' 🔧 Make sure all columns are writable&#xA;For Each col As DataColumn In dt.Columns&#xA;    col.ReadOnly = False&#xA;Next&#xA;&#xA;Console.WriteLine(&quot;✅ CSV loaded. Total Rows: &quot; &amp; dt.Rows.Count &amp; &quot;, Columns: &quot; &amp; dt.Columns.Count)&#xA;&#xA;' 🔹 Extra step: clean tabs/spaces inside each cell&#xA;For r As Integer = 0 To dt.Rows.Count - 1&#xA;    For c As Integer = 0 To dt.Columns.Count - 1&#xA;        If Not IsDBNull(dt.Rows(r)(c)) Then&#xA;            Dim beforeValue As String = dt.Rows(r)(c).ToString()&#xA;            Dim afterValue As String = beforeValue.Replace(vbTab, &quot;&quot;).Trim()&#xA;            If beforeValue &lt;&gt; afterValue Then&#xA;                Console.WriteLine($&quot;Row {r + 1}, Col {dt.Columns(c).ColumnName}: '{beforeValue}' -&gt; '{afterValue}'&quot;)&#xA;            End If&#xA;            dt.Rows(r)(c) = afterValue&#xA;        End If&#xA;    Next&#xA;Next&#xA;&#xA;Console.WriteLine(&quot;✨ Cleanup finished.&quot;)&#xA;" DisplayName="Extract mutasi" sap:VirtualizedContainerService.HintSize="334,165" sap2010:WorkflowViewState.IdRef="InvokeCode_3">
+                  <ui:InvokeCode.Arguments>
+                    <OutArgument x:TypeArguments="sd:DataTable" x:Key="dt">[DT_mutasiRaw]</OutArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="filePath">[FileMutasi.ToString]</InArgument>
+                  </ui:InvokeCode.Arguments>
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                </ui:InvokeCode>
+              </TryCatch.Try>
+              <TryCatch.Catches>
+                <Catch x:TypeArguments="s:Exception" sap:VirtualizedContainerService.HintSize="400,234" sap2010:WorkflowViewState.IdRef="Catch`1_2">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ActivityAction x:TypeArguments="s:Exception">
+                    <ActivityAction.Argument>
+                      <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+                    </ActivityAction.Argument>
+                    <ui:InvokeCode ContinueOnError="{x:Null}" Code="' Arguments:&#xA;'   filePath (In, String)&#xA;'   dt (Out, DataTable)&#xA;&#xA;Console.WriteLine(&quot;📂 Reading CSV from: &quot; &amp; filePath)&#xA;&#xA;Dim config As New CsvHelper.Configuration.CsvConfiguration(System.Globalization.CultureInfo.InvariantCulture)&#xA;config.HasHeaderRecord = True&#xA;config.Delimiter = &quot;,&quot;&#xA;config.IgnoreBlankLines = True&#xA;config.TrimOptions = CsvHelper.Configuration.TrimOptions.Trim&#xA;config.BadDataFound = Nothing&#xA;config.MissingFieldFound = Nothing&#xA;config.DetectDelimiter = False&#xA;&#xA;' Read CSV safely (ignore malformed rows)&#xA;Using stream As New FileStream(filePath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite)&#xA;    Using reader As New StreamReader(stream, System.Text.Encoding.UTF8, True)&#xA;        Using csv As New CsvHelper.CsvReader(reader, config)&#xA;            Using dr As New CsvHelper.CsvDataReader(csv)&#xA;                dt = New DataTable()&#xA;                Try&#xA;                    dt.Load(dr)&#xA;                Catch ex As Exception&#xA;                    Console.WriteLine(&quot;⚠️ Error while reading CSV: &quot; &amp; ex.Message)&#xA;                End Try&#xA;            End Using&#xA;        End Using&#xA;    End Using&#xA;End Using&#xA;&#xA;' Ensure at least 11 columns exist&#xA;While dt.Columns.Count &lt; 11&#xA;    dt.Columns.Add(&quot;Extra_&quot; &amp; (dt.Columns.Count + 1).ToString())&#xA;End While&#xA;&#xA;' Rename columns with custom names&#xA;Dim headers As String() = {&#xA;    &quot;Transaction Date&quot;, &quot;Value Date&quot;, &quot;Transaction Code&quot;, &quot;Transaction Type&quot;, &#xA;    &quot;Amount&quot;, &quot;Column1&quot;, &quot;Cheque Number.&quot;, &quot;Reference Number&quot;, &#xA;    &quot;Description&quot;, &quot;Customer Reference Number&quot;, &quot;Column2&quot;&#xA;}&#xA;For i As Integer = 0 To headers.Length - 1&#xA;    dt.Columns(i).ColumnName = headers(i)&#xA;Next&#xA;&#xA;' Make columns writable&#xA;For Each col As DataColumn In dt.Columns&#xA;    col.ReadOnly = False&#xA;Next&#xA;&#xA;Console.WriteLine(&quot;✅ CSV Loaded: &quot; &amp; dt.Rows.Count &amp; &quot; rows, &quot; &amp; dt.Columns.Count &amp; &quot; columns&quot;)&#xA;&#xA;' Remove empty or garbage rows (all blank or commas)&#xA;Dim rowsToRemove As New List(Of DataRow)&#xA;For Each row As DataRow In dt.Rows&#xA;    Dim allEmpty As Boolean = True&#xA;    For Each item In row.ItemArray&#xA;        If Not String.IsNullOrWhiteSpace(item.ToString()) Then&#xA;            allEmpty = False&#xA;            Exit For&#xA;        End If&#xA;    Next&#xA;    If allEmpty Then rowsToRemove.Add(row)&#xA;Next&#xA;For Each r In rowsToRemove&#xA;    dt.Rows.Remove(r)&#xA;Next&#xA;&#xA;Console.WriteLine(&quot;🧹 Removed &quot; &amp; rowsToRemove.Count &amp; &quot; empty rows.&quot;)&#xA;&#xA;' Clean tabs/spaces and fix numbers&#xA;Dim numericCols As String() = {&quot;Debit&quot;, &quot;Credit&quot;, &quot;Unknown 5&quot;}&#xA;For r As Integer = 0 To dt.Rows.Count - 1&#xA;    For c As Integer = 0 To dt.Columns.Count - 1&#xA;        If Not IsDBNull(dt.Rows(r)(c)) Then&#xA;            Dim val As String = dt.Rows(r)(c).ToString().Replace(vbTab, &quot;&quot;).Trim()&#xA;&#xA;            ' Replace commas inside numbers (1,000.00 → 1000.00)&#xA;            If numericCols.Contains(dt.Columns(c).ColumnName) Then&#xA;                val = val.Replace(&quot;,&quot;, &quot;&quot;)&#xA;                Dim num As Double&#xA;                If Double.TryParse(val, System.Globalization.NumberStyles.Any, System.Globalization.CultureInfo.InvariantCulture, num) Then&#xA;                    dt.Rows(r)(c) = num&#xA;                Else&#xA;                    dt.Rows(r)(c) = val&#xA;                End If&#xA;            Else&#xA;                dt.Rows(r)(c) = val&#xA;            End If&#xA;        End If&#xA;    Next&#xA;Next&#xA;&#xA;Console.WriteLine(&quot;✨ Cleanup complete.&quot;)&#xA;" DisplayName="Extract mutasi" sap:VirtualizedContainerService.HintSize="334,165" sap2010:WorkflowViewState.IdRef="InvokeCode_4">
+                      <ui:InvokeCode.Arguments>
+                        <OutArgument x:TypeArguments="sd:DataTable" x:Key="dt">[DT_mutasiRaw]</OutArgument>
+                        <InArgument x:TypeArguments="x:String" x:Key="filePath">[FileMutasi.ToString]</InArgument>
+                      </ui:InvokeCode.Arguments>
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                    </ui:InvokeCode>
+                  </ActivityAction>
+                </Catch>
+              </TryCatch.Catches>
+            </TryCatch>
+            <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[DT_Rules.AsEnumerable().Where(Function(x) x.Field(Of String)(&quot;Bank&quot;) = DT_MappingFiltered(0)(&quot;Bank Name&quot;).toString).CopyToDataTable()]" DisplayName="Add to DT Main" sap:VirtualizedContainerService.HintSize="707,2288" sap2010:WorkflowViewState.IdRef="ForEachRow_1">
+              <ui:ForEachRow.Body>
+                <ActivityAction x:TypeArguments="sd:DataRow">
+                  <ActivityAction.Argument>
+                    <DelegateInArgument x:TypeArguments="sd:DataRow" Name="RuleRow" />
+                  </ActivityAction.Argument>
+                  <Sequence DisplayName="Loop Rules" sap:VirtualizedContainerService.HintSize="673,2102" sap2010:WorkflowViewState.IdRef="Sequence_10">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="631,141" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Trace" Message="[&quot;Checking rule &quot; + RuleRow(&quot;Rules&quot;).toString.trim()]">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                    </ui:LogMessage>
+                    <If Condition="[DT_mutasiRaw.AsEnumerable().Where(Function(x) x(&quot;Description&quot;).ToString.Trim().ToLower.Contains(RuleRow(&quot;Rules&quot;).toString.ToLower.trim())).Any()]" DisplayName="Check rules" sap:VirtualizedContainerService.HintSize="631,1833" sap2010:WorkflowViewState.IdRef="If_3">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                      <If.Then>
+                        <Sequence sap:VirtualizedContainerService.HintSize="597,1511" sap2010:WorkflowViewState.IdRef="Sequence_8">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="555,141" sap2010:WorkflowViewState.IdRef="LogMessage_3" Message="[&quot;Found rules &quot; + RuleRow(&quot;Type&quot;).ToString + &quot; - &quot; + RuleRow(&quot;Rules&quot;).toString.trim()]" />
+                          <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[DT_mutasiRaw.AsEnumerable().Where(Function(x) x(&quot;Description&quot;).ToString.Trim().ToLower.Contains(RuleRow(&quot;Rules&quot;).toString.ToLower.trim())).CopyToDataTable()]" DisplayName="For Each Row in Data Table" sap:VirtualizedContainerService.HintSize="555,1242" sap2010:WorkflowViewState.IdRef="ForEachRow_2">
+                            <ui:ForEachRow.Body>
+                              <ActivityAction x:TypeArguments="sd:DataRow">
+                                <ActivityAction.Argument>
+                                  <DelegateInArgument x:TypeArguments="sd:DataRow" Name="Row" />
+                                </ActivityAction.Argument>
+                                <Sequence DisplayName="Loop Mutasi Filtered" sap:VirtualizedContainerService.HintSize="521,1056" sap2010:WorkflowViewState.IdRef="Sequence_3">
+                                  <Sequence.Variables>
+                                    <Variable x:TypeArguments="x:String" Name="Amount" />
+                                    <Variable x:TypeArguments="x:String" Name="Text" />
+                                    <Variable x:TypeArguments="x:String" Name="docDate" />
+                                    <Variable x:TypeArguments="x:String" Name="RekeningPooling" />
+                                    <Variable x:TypeArguments="x:String" Name="GLAccount" />
+                                  </Sequence.Variables>
+                                  <sap:WorkflowViewStateService.ViewState>
+                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                    </scg:Dictionary>
+                                  </sap:WorkflowViewStateService.ViewState>
+                                  <ui:MultipleAssign DisplayName="Multiple Assign" sap:VirtualizedContainerService.HintSize="479,147" sap2010:WorkflowViewState.IdRef="MultipleAssign_2">
+                                    <ui:MultipleAssign.AssignOperations>
+                                      <scg:List x:TypeArguments="ui:AssignOperation" Capacity="4">
+                                        <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_3">
+                                          <ui:AssignOperation.To>
+                                            <OutArgument x:TypeArguments="x:String">[RekeningPooling]</OutArgument>
+                                          </ui:AssignOperation.To>
+                                          <ui:AssignOperation.Value>
+                                            <InArgument x:TypeArguments="x:String">[DT_MappingFiltered(0)("GL").toString]</InArgument>
+                                          </ui:AssignOperation.Value>
+                                        </ui:AssignOperation>
+                                        <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_4">
+                                          <ui:AssignOperation.To>
+                                            <OutArgument x:TypeArguments="x:String">[GLAccount]</OutArgument>
+                                          </ui:AssignOperation.To>
+                                          <ui:AssignOperation.Value>
+                                            <InArgument x:TypeArguments="x:String">[DT_MappingFiltered(0)("GLAccount").toString]</InArgument>
+                                          </ui:AssignOperation.Value>
+                                        </ui:AssignOperation>
+                                      </scg:List>
+                                    </ui:MultipleAssign.AssignOperations>
+                                    <sap:WorkflowViewStateService.ViewState>
+                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                      </scg:Dictionary>
+                                    </sap:WorkflowViewStateService.ViewState>
+                                  </ui:MultipleAssign>
+                                  <ms:StringCollection sap:VirtualizedContainerService.HintSize="479,52" sap2010:WorkflowViewState.IdRef="StringCollection_1" Text="[RekeningPooling]" isAlphabeticRemove="True" isNumbersRemove="False" isSpecialCharacterRemove="True">
+                                    <sap:WorkflowViewStateService.ViewState>
+                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                        <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                      </scg:Dictionary>
+                                    </sap:WorkflowViewStateService.ViewState>
+                                  </ms:StringCollection>
+                                  <ui:MultipleAssign DisplayName="Multiple Assign" sap:VirtualizedContainerService.HintSize="479,147" sap2010:WorkflowViewState.IdRef="MultipleAssign_1">
+                                    <ui:MultipleAssign.AssignOperations>
+                                      <scg:List x:TypeArguments="ui:AssignOperation" Capacity="4">
+                                        <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_1">
+                                          <ui:AssignOperation.To>
+                                            <OutArgument x:TypeArguments="x:String">[Amount]</OutArgument>
+                                          </ui:AssignOperation.To>
+                                          <ui:AssignOperation.Value>
+                                            <InArgument x:TypeArguments="x:String">[Math.Truncate(CDbl(Row("Amount").ToString.Replace(",",""))).ToString()]</InArgument>
+                                          </ui:AssignOperation.Value>
+                                        </ui:AssignOperation>
+                                        <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_5">
+                                          <ui:AssignOperation.To>
+                                            <OutArgument x:TypeArguments="x:String">[Text]</OutArgument>
+                                          </ui:AssignOperation.To>
+                                          <ui:AssignOperation.Value>
+                                            <InArgument x:TypeArguments="x:String" xml:space="preserve">["PB FR " + 
+DT_MappingFiltered(0)("Rekening").toString.Trim.Substring((DT_MappingFiltered(0)("Rekening").toString.Trim.Length -3),3) + 
+" TO " + 
+Row("Description").ToString.Trim.Substring((Row("Description").ToString.Trim.Length -3),3)]</InArgument>
+                                          </ui:AssignOperation.Value>
+                                        </ui:AssignOperation>
+                                      </scg:List>
+                                    </ui:MultipleAssign.AssignOperations>
+                                  </ui:MultipleAssign>
+                                  <TryCatch DisplayName="Get Date" sap:VirtualizedContainerService.HintSize="479,184" sap2010:WorkflowViewState.IdRef="TryCatch_3">
+                                    <TryCatch.Try>
+                                      <Assign sap:VirtualizedContainerService.HintSize="434,83" sap2010:WorkflowViewState.IdRef="Assign_8">
+                                        <Assign.To>
+                                          <OutArgument x:TypeArguments="x:String">[docDate]</OutArgument>
+                                        </Assign.To>
+                                        <Assign.Value>
+                                          <InArgument x:TypeArguments="x:String" xml:space="preserve">[Datetime.ParseExact(
+		Row("Transaction Date").ToString,"dd/MM/yyyy",
+		System.Globalization.CultureInfo.InvariantCulture
+	).ToString("dd.MM.yyyy")]</InArgument>
+                                        </Assign.Value>
+                                      </Assign>
+                                    </TryCatch.Try>
+                                    <TryCatch.Catches>
+                                      <Catch x:TypeArguments="s:Exception" sap:VirtualizedContainerService.HintSize="400,21" sap2010:WorkflowViewState.IdRef="Catch`1_3">
+                                        <sap:WorkflowViewStateService.ViewState>
+                                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                          </scg:Dictionary>
+                                        </sap:WorkflowViewStateService.ViewState>
+                                        <ActivityAction x:TypeArguments="s:Exception">
+                                          <ActivityAction.Argument>
+                                            <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+                                          </ActivityAction.Argument>
+                                          <Assign sap:VirtualizedContainerService.HintSize="434,83" sap2010:WorkflowViewState.IdRef="Assign_9">
+                                            <Assign.To>
+                                              <OutArgument x:TypeArguments="x:String">[docDate]</OutArgument>
+                                            </Assign.To>
+                                            <Assign.Value>
+                                              <InArgument x:TypeArguments="x:String" xml:space="preserve">[Datetime.ParseExact(
+		Row("Transaction Date").ToString,"dd/MM/yy",
+		System.Globalization.CultureInfo.InvariantCulture
+	).ToString("dd.MM.yyyy")]</InArgument>
+                                            </Assign.Value>
+                                          </Assign>
+                                        </ActivityAction>
+                                      </Catch>
+                                    </TryCatch.Catches>
+                                  </TryCatch>
+                                  <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="479,52" sap2010:WorkflowViewState.IdRef="CommentOut_3">
+                                    <ui:CommentOut.Body>
+                                      <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="492,351" sap2010:WorkflowViewState.IdRef="Sequence_22">
+                                        <sap:WorkflowViewStateService.ViewState>
+                                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                          </scg:Dictionary>
+                                        </sap:WorkflowViewStateService.ViewState>
+                                        <Sequence DisplayName="Get Date " sap:VirtualizedContainerService.HintSize="450,263" sap2010:WorkflowViewState.IdRef="Sequence_19">
+                                          <Sequence.Variables>
+                                            <Variable x:TypeArguments="x:String" Name="DateSeparator" />
+                                          </Sequence.Variables>
+                                          <sap:WorkflowViewStateService.ViewState>
+                                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                            </scg:Dictionary>
+                                          </sap:WorkflowViewStateService.ViewState>
+                                          <ui:Replace DisplayName="Replace Matching Patterns" sap:VirtualizedContainerService.HintSize="388,60" sap2010:WorkflowViewState.IdRef="Replace_1" Input="[Row(&quot;Transaction Date&quot;).ToString]" IsBuilderTabModified="False" Pattern="%[^-/.]" RegexOption="IgnoreCase, Compiled" Result="[DateSeparator]">
+                                            <ui:Replace.Replacement>
+                                              <InArgument x:TypeArguments="x:String">
+                                                <Literal x:TypeArguments="x:String" Value="" />
+                                              </InArgument>
+                                            </ui:Replace.Replacement>
+                                          </ui:Replace>
+                                          <TryCatch DisplayName="Get Doc Date" sap:VirtualizedContainerService.HintSize="388,52" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+                                            <sap:WorkflowViewStateService.ViewState>
+                                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                              </scg:Dictionary>
+                                            </sap:WorkflowViewStateService.ViewState>
+                                            <TryCatch.Try>
+                                              <Sequence sap:VirtualizedContainerService.HintSize="476,351" sap2010:WorkflowViewState.IdRef="Sequence_16">
+                                                <sap:WorkflowViewStateService.ViewState>
+                                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                  </scg:Dictionary>
+                                                </sap:WorkflowViewStateService.ViewState>
+                                                <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="434,141" sap2010:WorkflowViewState.IdRef="LogMessage_5" Level="Warn" Message="[&quot;'&quot; +Datetime.ParseExact(Row(&quot;Transaction Date&quot;).ToString,&quot;dd&quot; + DateSeparator.Substring(0,1) + &quot;MM&quot; + DateSeparator.Substring(0,1) + &quot;yyyy&quot;,System.Globalization.CultureInfo.InvariantCulture).ToString(&quot;dd.MM.yyyy&quot;)]">
+                                                  <sap:WorkflowViewStateService.ViewState>
+                                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                                    </scg:Dictionary>
+                                                  </sap:WorkflowViewStateService.ViewState>
+                                                </ui:LogMessage>
+                                                <Assign sap:VirtualizedContainerService.HintSize="434,82" sap2010:WorkflowViewState.IdRef="Assign_6">
+                                                  <Assign.To>
+                                                    <OutArgument x:TypeArguments="x:String">[docDate]</OutArgument>
+                                                  </Assign.To>
+                                                  <Assign.Value>
+                                                    <InArgument x:TypeArguments="x:String">["'" +Datetime.ParseExact(Row("Transaction Date").ToString,"dd" + DateSeparator.Substring(0,1) + "MM" + DateSeparator.Substring(0,1) + "yyyy",System.Globalization.CultureInfo.InvariantCulture).ToString("dd.MM.yyyy")]</InArgument>
+                                                  </Assign.Value>
+                                                </Assign>
+                                              </Sequence>
+                                            </TryCatch.Try>
+                                            <TryCatch.Catches>
+                                              <Catch x:TypeArguments="s:Exception" sap:VirtualizedContainerService.HintSize="482,601" sap2010:WorkflowViewState.IdRef="Catch`1_1">
+                                                <sap:WorkflowViewStateService.ViewState>
+                                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                                  </scg:Dictionary>
+                                                </sap:WorkflowViewStateService.ViewState>
+                                                <ActivityAction x:TypeArguments="s:Exception">
+                                                  <ActivityAction.Argument>
+                                                    <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+                                                  </ActivityAction.Argument>
+                                                  <Sequence sap:VirtualizedContainerService.HintSize="476,532" sap2010:WorkflowViewState.IdRef="Sequence_17">
+                                                    <sap:WorkflowViewStateService.ViewState>
+                                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                      </scg:Dictionary>
+                                                    </sap:WorkflowViewStateService.ViewState>
+                                                    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="434,141" sap2010:WorkflowViewState.IdRef="LogMessage_6" Level="Warn" Message="[exception.Message]">
+                                                      <sap:WorkflowViewStateService.ViewState>
+                                                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                                        </scg:Dictionary>
+                                                      </sap:WorkflowViewStateService.ViewState>
+                                                    </ui:LogMessage>
+                                                    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="434,141" sap2010:WorkflowViewState.IdRef="LogMessage_7" Message="[&quot;'&quot; +Datetime.ParseExact(Row(&quot;Transaction Date&quot;).ToString,&quot;dd&quot; + DateSeparator.Substring(0,1) + &quot;MM&quot; + DateSeparator.Substring(0,1) + &quot;yy&quot;,System.Globalization.CultureInfo.InvariantCulture).ToString(&quot;dd.MM.yyyy&quot;)]">
+                                                      <sap:WorkflowViewStateService.ViewState>
+                                                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                                        </scg:Dictionary>
+                                                      </sap:WorkflowViewStateService.ViewState>
+                                                    </ui:LogMessage>
+                                                    <Assign sap:VirtualizedContainerService.HintSize="434,82" sap2010:WorkflowViewState.IdRef="Assign_7">
+                                                      <Assign.To>
+                                                        <OutArgument x:TypeArguments="x:String">[docDate]</OutArgument>
+                                                      </Assign.To>
+                                                      <Assign.Value>
+                                                        <InArgument x:TypeArguments="x:String">["'" +Datetime.ParseExact(Row("Transaction Date").ToString,"dd" + DateSeparator.Substring(0,1) + "MM" + DateSeparator.Substring(0,1) + "yy",System.Globalization.CultureInfo.InvariantCulture).ToString("dd.MM.yyyy")]</InArgument>
+                                                      </Assign.Value>
+                                                    </Assign>
+                                                  </Sequence>
+                                                </ActivityAction>
+                                              </Catch>
+                                            </TryCatch.Catches>
+                                            <TryCatch.Finally>
+                                              <Sequence sap:VirtualizedContainerService.HintSize="300,80" sap2010:WorkflowViewState.IdRef="Sequence_18">
+                                                <sap:WorkflowViewStateService.ViewState>
+                                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                  </scg:Dictionary>
+                                                </sap:WorkflowViewStateService.ViewState>
+                                              </Sequence>
+                                            </TryCatch.Finally>
+                                          </TryCatch>
+                                        </Sequence>
+                                      </Sequence>
+                                    </ui:CommentOut.Body>
+                                    <sap:WorkflowViewStateService.ViewState>
+                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                        <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                      </scg:Dictionary>
+                                    </sap:WorkflowViewStateService.ViewState>
+                                  </ui:CommentOut>
+                                  <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[{&#xA;&#x9;RuleRow(&quot;Type&quot;).ToString,&#xA;&#x9;docDate,&#xA;&#x9;Amount, Text,&#xA;&#x9;RekeningPooling,&quot;&quot;&#xA;}]" DataTable="[DT_Main]" DisplayName="Add Data Row" sap:VirtualizedContainerService.HintSize="479,186" sap2010:WorkflowViewState.IdRef="AddDataRow_1">
+                                    <sap:WorkflowViewStateService.ViewState>
+                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                      </scg:Dictionary>
+                                    </sap:WorkflowViewStateService.ViewState>
+                                  </ui:AddDataRow>
+                                </Sequence>
+                              </ActivityAction>
+                            </ui:ForEachRow.Body>
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </ui:ForEachRow>
+                        </Sequence>
+                      </If.Then>
+                      <If.Else>
+                        <Sequence sap:VirtualizedContainerService.HintSize="300,140" sap2010:WorkflowViewState.IdRef="Sequence_9">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="258,52" sap2010:WorkflowViewState.IdRef="LogMessage_4" Message="[&quot;Rules &quot; + RuleRow(&quot;Type&quot;).ToString + &quot; - &quot; + RuleRow(&quot;Rules&quot;).toString.trim() + &quot;, are not found.&quot;]">
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </ui:LogMessage>
+                        </Sequence>
+                      </If.Else>
+                    </If>
+                  </Sequence>
+                </ActivityAction>
+              </ui:ForEachRow.Body>
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+            </ui:ForEachRow>
+          </Sequence>
+        </If.Then>
+        <If.Else>
+          <Sequence sap2010:WorkflowViewState.IdRef="Sequence_13" />
+        </If.Else>
+      </If>
+      <If Condition="[fileExtention.Trim.ToLower.Contains(&quot;txt&quot;)]" DisplayName="TXT" sap:VirtualizedContainerService.HintSize="562,52" sap2010:WorkflowViewState.IdRef="If_5">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+        <If.Then>
+          <Sequence sap:VirtualizedContainerService.HintSize="300,80" sap2010:WorkflowViewState.IdRef="Sequence_14">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </Sequence>
+        </If.Then>
+        <If.Else>
+          <Sequence sap2010:WorkflowViewState.IdRef="Sequence_15" />
+        </If.Else>
+      </If>
+    </Sequence>
+  </Sequence>
+</Activity>
