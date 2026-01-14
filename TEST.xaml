@@ -1,4 +1,4 @@
-<Activity mc:Ignorable="sap sap2010" x:Class="TEST" VisualBasic.Settings="{x:Null}" sap:VirtualizedContainerService.HintSize="1237,2311" sap2010:WorkflowViewState.IdRef="TEST_1" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:njl="clr-namespace:Newtonsoft.Json.Linq;assembly=Newtonsoft.Json" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:si="clr-namespace:System.IO;assembly=System.Private.CoreLib" xmlns:ss="clr-namespace:System.Security;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<Activity mc:Ignorable="sap sap2010" x:Class="TEST" VisualBasic.Settings="{x:Null}" sap:VirtualizedContainerService.HintSize="1237,1119" sap2010:WorkflowViewState.IdRef="TEST_1" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:njl="clr-namespace:Newtonsoft.Json.Linq;assembly=Newtonsoft.Json" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:si="clr-namespace:System.IO;assembly=System.Private.CoreLib" xmlns:ss="clr-namespace:System.Security;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <TextExpression.NamespacesForImplementation>
     <sco:Collection x:TypeArguments="x:String">
       <x:String>GlobalConstantsNamespace</x:String>
@@ -152,7 +152,7 @@
       <sap2010:ViewStateData sap:VirtualizedContainerService.HintSize="1243,939" Id="TEST_1" />
     </sap2010:ViewStateManager>
   </sap2010:WorkflowViewState.ViewStateManager>
-  <Sequence DisplayName="TEST" sap:VirtualizedContainerService.HintSize="583,2246" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="TEST" sap:VirtualizedContainerService.HintSize="376,1054" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="njl:JObject" Name="DT_JSON" />
       <Variable x:TypeArguments="sd:DataTable" Name="DT_CHECK" />
@@ -163,130 +163,22 @@
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <Sequence DisplayName="Check simalrity" sap:VirtualizedContainerService.HintSize="541,1514" sap2010:WorkflowViewState.IdRef="Sequence_43">
-      <Sequence.Variables>
-        <Variable x:TypeArguments="sd:DataTable" Name="DT_Processed" />
-        <Variable x:TypeArguments="sd:DataTable" Name="DT_Current" />
-        <Variable x:TypeArguments="x:Boolean" Name="isCheck" />
-        <Variable x:TypeArguments="x:String" Name="filePath" />
-        <Variable x:TypeArguments="x:String" Name="currentFileName" />
-        <Variable x:TypeArguments="x:String" Name="processedFileName" />
-      </Sequence.Variables>
-      <sap:WorkflowViewStateService.ViewState>
-        <scg:Dictionary x:TypeArguments="x:String, x:Object">
-          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-        </scg:Dictionary>
-      </sap:WorkflowViewStateService.ViewState>
-      <ui:MultipleAssign DisplayName="Multiple Assign" sap:VirtualizedContainerService.HintSize="479,178" sap2010:WorkflowViewState.IdRef="MultipleAssign_3">
-        <ui:MultipleAssign.AssignOperations>
-          <scg:List x:TypeArguments="ui:AssignOperation" Capacity="4">
-            <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_5">
-              <ui:AssignOperation.To>
-                <OutArgument x:TypeArguments="x:String">[filePath]</OutArgument>
-              </ui:AssignOperation.To>
-              <ui:AssignOperation.Value>
-                <InArgument x:TypeArguments="x:String">["\\10.14.0.10\ssc_fa\RPA\RPA Jurnal PB\PROCESSED\2025\11\"]</InArgument>
-              </ui:AssignOperation.Value>
-            </ui:AssignOperation>
-            <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_6">
-              <ui:AssignOperation.To>
-                <OutArgument x:TypeArguments="x:String">[currentFileName]</OutArgument>
-              </ui:AssignOperation.To>
-              <ui:AssignOperation.Value>
-                <InArgument x:TypeArguments="x:String">[filePath &amp; "DATA-Permata-WE-840-13112025-050129.xlsx"]</InArgument>
-              </ui:AssignOperation.Value>
-            </ui:AssignOperation>
-            <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_7">
-              <ui:AssignOperation.To>
-                <OutArgument x:TypeArguments="x:String">[processedFileName]</OutArgument>
-              </ui:AssignOperation.To>
-              <ui:AssignOperation.Value>
-                <InArgument x:TypeArguments="x:String">[filePath &amp; "DATA-Permata-AWP-859-12112025-114034 (revise).xlsx"]</InArgument>
-              </ui:AssignOperation.Value>
-            </ui:AssignOperation>
-          </scg:List>
-        </ui:MultipleAssign.AssignOperations>
-      </ui:MultipleAssign>
-      <ui:ReadRange Range="{x:Null}" WorkbookPathResource="{x:Null}" AddHeaders="True" DataTable="[DT_Processed]" DisplayName="Read Range Workbook - Processed" sap:VirtualizedContainerService.HintSize="479,88" sap2010:WorkflowViewState.IdRef="ReadRange_1" SheetName="Main" WorkbookPath="[processedFileName]">
-        <sap:WorkflowViewStateService.ViewState>
-          <scg:Dictionary x:TypeArguments="x:String, x:Object">
-            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-            <x:Boolean x:Key="IsPinned">False</x:Boolean>
-          </scg:Dictionary>
-        </sap:WorkflowViewStateService.ViewState>
-      </ui:ReadRange>
-      <ui:FilterDataTable DataTable="[DT_Processed]" DisplayName="Filter Data Table" FilterRowsMode="Keep" sap:VirtualizedContainerService.HintSize="479,161" sap2010:WorkflowViewState.IdRef="FilterDataTable_2" OutputDataTable="[DT_Processed]" SelectColumnsMode="Remove">
-        <ui:FilterDataTable.Filters>
-          <scg:List x:TypeArguments="ui:FilterOperationArgument" Capacity="4">
-            <ui:FilterOperationArgument Column="{x:Null}" Operand="{x:Null}" BooleanOperator="And" Operator="LT" />
-          </scg:List>
-        </ui:FilterDataTable.Filters>
-        <ui:FilterDataTable.SelectColumns>
-          <scg:List x:TypeArguments="InArgument" Capacity="4">
-            <InArgument x:TypeArguments="x:String">["Document Number"]</InArgument>
-          </scg:List>
-        </ui:FilterDataTable.SelectColumns>
-        <sap:WorkflowViewStateService.ViewState>
-          <scg:Dictionary x:TypeArguments="x:String, x:Object">
-            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-            <x:Boolean x:Key="IsPinned">False</x:Boolean>
-          </scg:Dictionary>
-        </sap:WorkflowViewStateService.ViewState>
-      </ui:FilterDataTable>
-      <ui:ReadRange Range="{x:Null}" WorkbookPathResource="{x:Null}" AddHeaders="True" DataTable="[DT_Current]" DisplayName="Read Range Workbook - Main Current" sap:VirtualizedContainerService.HintSize="479,88" sap2010:WorkflowViewState.IdRef="ReadRange_2" SheetName="Main" WorkbookPath="[currentFileName]">
-        <sap:WorkflowViewStateService.ViewState>
-          <scg:Dictionary x:TypeArguments="x:String, x:Object">
-            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-            <x:Boolean x:Key="IsPinned">False</x:Boolean>
-          </scg:Dictionary>
-        </sap:WorkflowViewStateService.ViewState>
-      </ui:ReadRange>
-      <ui:FilterDataTable DataTable="[DT_Current]" DisplayName="Filter Data Table" FilterRowsMode="Keep" sap:VirtualizedContainerService.HintSize="479,161" sap2010:WorkflowViewState.IdRef="FilterDataTable_3" OutputDataTable="[DT_Current]" SelectColumnsMode="Remove">
-        <ui:FilterDataTable.Filters>
-          <scg:List x:TypeArguments="ui:FilterOperationArgument" Capacity="4">
-            <ui:FilterOperationArgument Column="{x:Null}" Operand="{x:Null}" BooleanOperator="And" Operator="LT" />
-          </scg:List>
-        </ui:FilterDataTable.Filters>
-        <ui:FilterDataTable.SelectColumns>
-          <scg:List x:TypeArguments="InArgument" Capacity="4">
-            <InArgument x:TypeArguments="x:String">["Document Number"]</InArgument>
-          </scg:List>
-        </ui:FilterDataTable.SelectColumns>
-        <sap:WorkflowViewStateService.ViewState>
-          <scg:Dictionary x:TypeArguments="x:String, x:Object">
-            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-            <x:Boolean x:Key="IsPinned">False</x:Boolean>
-          </scg:Dictionary>
-        </sap:WorkflowViewStateService.ViewState>
-      </ui:FilterDataTable>
-      <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="479,141" sap2010:WorkflowViewState.IdRef="LogMessage_20" Message="[String.Equals(DT_Current,DT_Processed)]" />
-      <ui:InvokeCode ContinueOnError="{x:Null}" Code="isDuplicateFound = False&#xD;&#xA;&#xD;&#xA;Try&#xD;&#xA;    ' Both DT must have same number of rows&#xD;&#xA;    If DT_New.Rows.Count &lt;&gt; DT_Processed.Rows.Count Then&#xD;&#xA;        Console.WriteLine(&quot;❌ Different row count&quot;)&#xD;&#xA;        Return&#xD;&#xA;    End If&#xD;&#xA;&#xD;&#xA;    ' Both DT must have same number of columns&#xD;&#xA;    If DT_New.Columns.Count &lt;&gt; DT_Processed.Columns.Count Then&#xD;&#xA;        Console.WriteLine(&quot;❌ Different columns count&quot;)&#xD;&#xA;        Return&#xD;&#xA;    End If&#xD;&#xA;&#xD;&#xA;    ' Build a dictionary of row signatures for DT_Processed&#xD;&#xA;    Dim signatures2 As New System.Collections.Generic.Dictionary(Of String, Integer)&#xD;&#xA;&#xD;&#xA;    For Each row As DataRow In DT_Processed.Rows&#xD;&#xA;        Dim key As String = String.Join(&quot;|&quot;,&#xD;&#xA;            row(&quot;Type&quot;).ToString.Trim(),&#xD;&#xA;            row(&quot;Transaction Date&quot;).ToString.Trim(),&#xD;&#xA;            row(&quot;Amount&quot;).ToString.Trim(),&#xD;&#xA;            row(&quot;Description&quot;).ToString.Trim(),&#xD;&#xA;            row(&quot;Rekening&quot;).ToString.Trim()&#xD;&#xA;        )&#xD;&#xA;&#xD;&#xA;        If signatures2.ContainsKey(key) Then&#xD;&#xA;            signatures2(key) += 1&#xD;&#xA;        Else&#xD;&#xA;            signatures2.Add(key, 1)&#xD;&#xA;        End If&#xD;&#xA;    Next&#xD;&#xA;&#xD;&#xA;    ' Compare DT_New rows against DT_Processed’s signatures&#xD;&#xA;    For Each row As DataRow In DT_New.Rows&#xD;&#xA;        Dim key As String = String.Join(&quot;|&quot;,&#xD;&#xA;            row(&quot;Type&quot;).ToString.Trim(),&#xD;&#xA;            row(&quot;Transaction Date&quot;).ToString.Trim(),&#xD;&#xA;            row(&quot;Amount&quot;).ToString.Trim(),&#xD;&#xA;            row(&quot;Description&quot;).ToString.Trim(),&#xD;&#xA;            row(&quot;Rekening&quot;).ToString.Trim()&#xD;&#xA;        )&#xD;&#xA;&#xD;&#xA;        If Not signatures2.ContainsKey(key) Then&#xD;&#xA;            Console.WriteLine(&quot;❌ No matching row: &quot; &amp; key)&#xD;&#xA;            Return&#xD;&#xA;        End If&#xD;&#xA;&#xD;&#xA;        ' reduce the count to ensure matching duplicates&#xD;&#xA;        signatures2(key) -= 1&#xD;&#xA;        If signatures2(key) = 0 Then&#xD;&#xA;            signatures2.Remove(key)&#xD;&#xA;        End If&#xD;&#xA;    Next&#xD;&#xA;&#xD;&#xA;    ' if everything matches&#xD;&#xA;    isDuplicateFound = True&#xD;&#xA;    Console.WriteLine(&quot;✅ Tables are identical&quot;)&#xD;&#xA;&#xD;&#xA;Catch ex As Exception&#xD;&#xA;    Console.WriteLine(&quot;❌ ERROR: &quot; &amp; ex.Message)&#xD;&#xA;End Try&#xD;&#xA;" DisplayName="Invoke Code" sap:VirtualizedContainerService.HintSize="479,165" sap2010:WorkflowViewState.IdRef="InvokeCode_10">
-        <ui:InvokeCode.Arguments>
-          <InArgument x:TypeArguments="sd:DataTable" x:Key="DT_New">
-            <VisualBasicValue x:TypeArguments="sd:DataTable" ExpressionText="DT_Current" />
-          </InArgument>
-          <InArgument x:TypeArguments="sd:DataTable" x:Key="DT_Processed">
-            <VisualBasicValue x:TypeArguments="sd:DataTable" ExpressionText="DT_Processed" />
-          </InArgument>
-          <OutArgument x:TypeArguments="x:Boolean" x:Key="isDuplicateFound">
-            <VisualBasicReference x:TypeArguments="x:Boolean" ExpressionText="isCheck" />
-          </OutArgument>
-        </ui:InvokeCode.Arguments>
-      </ui:InvokeCode>
-      <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="479,141" sap2010:WorkflowViewState.IdRef="LogMessage_19" Message="[isCheck]" />
-    </Sequence>
-    <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="541,52" sap2010:WorkflowViewState.IdRef="CommentOut_22">
+    <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="334,52" sap2010:WorkflowViewState.IdRef="CommentOut_26">
       <ui:CommentOut.Body>
-        <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="492,350" sap2010:WorkflowViewState.IdRef="Sequence_39">
+        <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="492,644" sap2010:WorkflowViewState.IdRef="Sequence_44">
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <Sequence DisplayName="Credentials" sap:VirtualizedContainerService.HintSize="450,81" sap2010:WorkflowViewState.IdRef="Sequence_38">
+          <Sequence DisplayName="Check simalrity" sap:VirtualizedContainerService.HintSize="450,81" sap2010:WorkflowViewState.IdRef="Sequence_43">
             <Sequence.Variables>
-              <Variable x:TypeArguments="x:String" Name="Username" />
-              <Variable x:TypeArguments="ss:SecureString" Name="Password" />
+              <Variable x:TypeArguments="sd:DataTable" Name="DT_Processed" />
+              <Variable x:TypeArguments="sd:DataTable" Name="DT_Current" />
+              <Variable x:TypeArguments="x:Boolean" Name="isCheck" />
+              <Variable x:TypeArguments="x:String" Name="filePath" />
+              <Variable x:TypeArguments="x:String" Name="currentFileName" />
+              <Variable x:TypeArguments="x:String" Name="processedFileName" />
             </Sequence.Variables>
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
@@ -294,10 +186,112 @@
                 <x:Boolean x:Key="IsPinned">False</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <ui:GetRobotCredential TimeoutMS="{x:Null}" AssetName="SAP_Treasury_User1" CacheStrategy="None" DisplayName="Get Credential" FolderPath="Shared" sap:VirtualizedContainerService.HintSize="388,143" sap2010:WorkflowViewState.IdRef="GetRobotCredential_1" Password="[Password]" Username="[Username]" />
+            <ui:MultipleAssign DisplayName="Multiple Assign" sap:VirtualizedContainerService.HintSize="479,178" sap2010:WorkflowViewState.IdRef="MultipleAssign_3">
+              <ui:MultipleAssign.AssignOperations>
+                <scg:List x:TypeArguments="ui:AssignOperation" Capacity="4">
+                  <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_5">
+                    <ui:AssignOperation.To>
+                      <OutArgument x:TypeArguments="x:String">[filePath]</OutArgument>
+                    </ui:AssignOperation.To>
+                    <ui:AssignOperation.Value>
+                      <InArgument x:TypeArguments="x:String">["\\10.14.0.10\ssc_fa\RPA\RPA Jurnal PB\PROCESSED\2025\11\"]</InArgument>
+                    </ui:AssignOperation.Value>
+                  </ui:AssignOperation>
+                  <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_6">
+                    <ui:AssignOperation.To>
+                      <OutArgument x:TypeArguments="x:String">[currentFileName]</OutArgument>
+                    </ui:AssignOperation.To>
+                    <ui:AssignOperation.Value>
+                      <InArgument x:TypeArguments="x:String">[filePath &amp; "DATA-Permata-WE-840-13112025-050129.xlsx"]</InArgument>
+                    </ui:AssignOperation.Value>
+                  </ui:AssignOperation>
+                  <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_7">
+                    <ui:AssignOperation.To>
+                      <OutArgument x:TypeArguments="x:String">[processedFileName]</OutArgument>
+                    </ui:AssignOperation.To>
+                    <ui:AssignOperation.Value>
+                      <InArgument x:TypeArguments="x:String">[filePath &amp; "DATA-Permata-AWP-859-12112025-114034 (revise).xlsx"]</InArgument>
+                    </ui:AssignOperation.Value>
+                  </ui:AssignOperation>
+                </scg:List>
+              </ui:MultipleAssign.AssignOperations>
+            </ui:MultipleAssign>
+            <ui:ReadRange Range="{x:Null}" WorkbookPathResource="{x:Null}" AddHeaders="True" DataTable="[DT_Processed]" DisplayName="Read Range Workbook - Processed" sap:VirtualizedContainerService.HintSize="479,88" sap2010:WorkflowViewState.IdRef="ReadRange_1" SheetName="Main" WorkbookPath="[processedFileName]">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+            </ui:ReadRange>
+            <ui:FilterDataTable DataTable="[DT_Processed]" DisplayName="Filter Data Table" FilterRowsMode="Keep" sap:VirtualizedContainerService.HintSize="479,161" sap2010:WorkflowViewState.IdRef="FilterDataTable_2" OutputDataTable="[DT_Processed]" SelectColumnsMode="Remove">
+              <ui:FilterDataTable.Filters>
+                <scg:List x:TypeArguments="ui:FilterOperationArgument" Capacity="4">
+                  <ui:FilterOperationArgument Column="{x:Null}" Operand="{x:Null}" BooleanOperator="And" Operator="LT" />
+                </scg:List>
+              </ui:FilterDataTable.Filters>
+              <ui:FilterDataTable.SelectColumns>
+                <scg:List x:TypeArguments="InArgument" Capacity="4">
+                  <InArgument x:TypeArguments="x:String">["Document Number"]</InArgument>
+                </scg:List>
+              </ui:FilterDataTable.SelectColumns>
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+            </ui:FilterDataTable>
+            <ui:ReadRange Range="{x:Null}" WorkbookPathResource="{x:Null}" AddHeaders="True" DataTable="[DT_Current]" DisplayName="Read Range Workbook - Main Current" sap:VirtualizedContainerService.HintSize="479,88" sap2010:WorkflowViewState.IdRef="ReadRange_2" SheetName="Main" WorkbookPath="[currentFileName]">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+            </ui:ReadRange>
+            <ui:FilterDataTable DataTable="[DT_Current]" DisplayName="Filter Data Table" FilterRowsMode="Keep" sap:VirtualizedContainerService.HintSize="479,161" sap2010:WorkflowViewState.IdRef="FilterDataTable_3" OutputDataTable="[DT_Current]" SelectColumnsMode="Remove">
+              <ui:FilterDataTable.Filters>
+                <scg:List x:TypeArguments="ui:FilterOperationArgument" Capacity="4">
+                  <ui:FilterOperationArgument Column="{x:Null}" Operand="{x:Null}" BooleanOperator="And" Operator="LT" />
+                </scg:List>
+              </ui:FilterDataTable.Filters>
+              <ui:FilterDataTable.SelectColumns>
+                <scg:List x:TypeArguments="InArgument" Capacity="4">
+                  <InArgument x:TypeArguments="x:String">["Document Number"]</InArgument>
+                </scg:List>
+              </ui:FilterDataTable.SelectColumns>
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+            </ui:FilterDataTable>
+            <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="479,141" sap2010:WorkflowViewState.IdRef="LogMessage_20" Message="[String.Equals(DT_Current,DT_Processed)]" />
+            <ui:InvokeCode ContinueOnError="{x:Null}" Code="isDuplicateFound = False&#xA;&#xA;Try&#xA;    ' Both DT must have same number of rows&#xA;    If DT_New.Rows.Count &lt;&gt; DT_Processed.Rows.Count Then&#xA;        Console.WriteLine(&quot;❌ Different row count&quot;)&#xA;        Return&#xA;    End If&#xA;&#xA;    ' Both DT must have same number of columns&#xA;    If DT_New.Columns.Count &lt;&gt; DT_Processed.Columns.Count Then&#xA;        Console.WriteLine(&quot;❌ Different columns count&quot;)&#xA;        Return&#xA;    End If&#xA;&#xA;    ' Build a dictionary of row signatures for DT_Processed&#xA;    Dim signatures2 As New System.Collections.Generic.Dictionary(Of String, Integer)&#xA;&#xA;    For Each row As DataRow In DT_Processed.Rows&#xA;        Dim key As String = String.Join(&quot;|&quot;,&#xA;            row(&quot;Type&quot;).ToString.Trim(),&#xA;            row(&quot;Transaction Date&quot;).ToString.Trim(),&#xA;            row(&quot;Amount&quot;).ToString.Trim(),&#xA;            row(&quot;Description&quot;).ToString.Trim(),&#xA;            row(&quot;Rekening&quot;).ToString.Trim()&#xA;        )&#xA;&#xA;        If signatures2.ContainsKey(key) Then&#xA;            signatures2(key) += 1&#xA;        Else&#xA;            signatures2.Add(key, 1)&#xA;        End If&#xA;    Next&#xA;&#xA;    ' Compare DT_New rows against DT_Processed’s signatures&#xA;    For Each row As DataRow In DT_New.Rows&#xA;        Dim key As String = String.Join(&quot;|&quot;,&#xA;            row(&quot;Type&quot;).ToString.Trim(),&#xA;            row(&quot;Transaction Date&quot;).ToString.Trim(),&#xA;            row(&quot;Amount&quot;).ToString.Trim(),&#xA;            row(&quot;Description&quot;).ToString.Trim(),&#xA;            row(&quot;Rekening&quot;).ToString.Trim()&#xA;        )&#xA;&#xA;        If Not signatures2.ContainsKey(key) Then&#xA;            Console.WriteLine(&quot;❌ No matching row: &quot; &amp; key)&#xA;            Return&#xA;        End If&#xA;&#xA;        ' reduce the count to ensure matching duplicates&#xA;        signatures2(key) -= 1&#xA;        If signatures2(key) = 0 Then&#xA;            signatures2.Remove(key)&#xA;        End If&#xA;    Next&#xA;&#xA;    ' if everything matches&#xA;    isDuplicateFound = True&#xA;    Console.WriteLine(&quot;✅ Tables are identical&quot;)&#xA;&#xA;Catch ex As Exception&#xA;    Console.WriteLine(&quot;❌ ERROR: &quot; &amp; ex.Message)&#xA;End Try&#xA;" DisplayName="Invoke Code" sap:VirtualizedContainerService.HintSize="479,165" sap2010:WorkflowViewState.IdRef="InvokeCode_10">
+              <ui:InvokeCode.Arguments>
+                <InArgument x:TypeArguments="sd:DataTable" x:Key="DT_New">[DT_Current]</InArgument>
+                <InArgument x:TypeArguments="sd:DataTable" x:Key="DT_Processed">[DT_Processed]</InArgument>
+                <OutArgument x:TypeArguments="x:Boolean" x:Key="isDuplicateFound">[isCheck]</OutArgument>
+              </ui:InvokeCode.Arguments>
+            </ui:InvokeCode>
+            <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="479,141" sap2010:WorkflowViewState.IdRef="LogMessage_19" Message="[isCheck]" />
+          </Sequence>
+          <Sequence DisplayName="Credentials" sap:VirtualizedContainerService.HintSize="450,435" sap2010:WorkflowViewState.IdRef="Sequence_38">
+            <Sequence.Variables>
+              <Variable x:TypeArguments="x:String" Name="Username" />
+              <Variable x:TypeArguments="ss:SecureString" Name="Password" />
+            </Sequence.Variables>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <ui:GetRobotCredential TimeoutMS="{x:Null}" AssetName="SAP_SSCTax_User1" CacheStrategy="None" DisplayName="Get Credential" FolderPath="Shared" sap:VirtualizedContainerService.HintSize="388,143" sap2010:WorkflowViewState.IdRef="GetRobotCredential_1" Password="[Password]" Username="[Username]" />
             <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="388,141" sap2010:WorkflowViewState.IdRef="LogMessage_17" Message="[Username + &quot; - &quot; + new System.Net.NetworkCredential(string.Empty, Password).Password]" />
           </Sequence>
-          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="450,141" sap2010:WorkflowViewState.IdRef="LogMessage_18" Message="[Path.GetExtension(&quot;\\10.14.0.10\RPA_Treasury\Jurnal-PB\1250022222343MT94020251010 - Copy.txt&quot;)]" />
         </Sequence>
       </ui:CommentOut.Body>
       <sap:WorkflowViewStateService.ViewState>
@@ -307,7 +301,9 @@
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
     </ui:CommentOut>
-    <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="541,52" sap2010:WorkflowViewState.IdRef="CommentOut_25">
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="334,141" sap2010:WorkflowViewState.IdRef="LogMessage_18" Message="[Directory.GetFiles(&quot;D:\CODE.ID\Muhammad Rizki Gajah\Ui-Path\A. Data Test\AOP ( Astra Otoparts )\Treasury\RPA Jurnal PB\RAW&quot;). _ &#xD;&#xA;&#x9;AsEnumerable(). _ &#xD;&#xA;&#x9;&#x9;Where(&#xD;&#xA;&#x9;&#x9;&#x9;Function(x) _&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;Path.GetFileName(x.ToString).Contains(&quot;MT940 &quot;)&#xD;&#xA;&#x9;&#x9;).Count]" />
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="334,141" sap2010:WorkflowViewState.IdRef="LogMessage_21" Message="[Path.GetFileName(&quot;123131.jalaa.xlsx&quot;)]" />
+    <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="334,52" sap2010:WorkflowViewState.IdRef="CommentOut_25">
       <ui:CommentOut.Body>
         <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="583,1514" sap2010:WorkflowViewState.IdRef="Sequence_42">
           <sap:WorkflowViewStateService.ViewState>
@@ -449,7 +445,7 @@
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
     </ui:CommentOut>
-    <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="541,52" sap2010:WorkflowViewState.IdRef="CommentOut_19">
+    <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="334,52" sap2010:WorkflowViewState.IdRef="CommentOut_19">
       <ui:CommentOut.Body>
         <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="492,169" sap2010:WorkflowViewState.IdRef="Sequence_34">
           <sap:WorkflowViewStateService.ViewState>
@@ -491,7 +487,7 @@
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
     </ui:CommentOut>
-    <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="541,52" sap2010:WorkflowViewState.IdRef="CommentOut_18">
+    <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="334,52" sap2010:WorkflowViewState.IdRef="CommentOut_18">
       <ui:CommentOut.Body>
         <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="492,169" sap2010:WorkflowViewState.IdRef="Sequence_30">
           <sap:WorkflowViewStateService.ViewState>
@@ -750,7 +746,7 @@
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
     </ui:CommentOut>
-    <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="541,52" sap2010:WorkflowViewState.IdRef="CommentOut_3">
+    <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="334,52" sap2010:WorkflowViewState.IdRef="CommentOut_3">
       <ui:CommentOut.Body>
         <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="376,169" sap2010:WorkflowViewState.IdRef="Sequence_8">
           <sap:WorkflowViewStateService.ViewState>
@@ -793,7 +789,7 @@
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
     </ui:CommentOut>
-    <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="541,52" sap2010:WorkflowViewState.IdRef="CommentOut_1">
+    <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="334,52" sap2010:WorkflowViewState.IdRef="CommentOut_1">
       <ui:CommentOut.Body>
         <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="376,425" sap2010:WorkflowViewState.IdRef="Sequence_5">
           <sap:WorkflowViewStateService.ViewState>
@@ -830,7 +826,7 @@
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
     </ui:CommentOut>
-    <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="541,52" sap2010:WorkflowViewState.IdRef="CommentOut_2">
+    <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="334,52" sap2010:WorkflowViewState.IdRef="CommentOut_2">
       <ui:CommentOut.Body>
         <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="452,545" sap2010:WorkflowViewState.IdRef="Sequence_7">
           <sap:WorkflowViewStateService.ViewState>
